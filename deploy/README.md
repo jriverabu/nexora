@@ -18,8 +18,9 @@ Supabase pausa un proyecto tras una semana sin uso. Comprueba las condiciones vi
 1. **Neon:** crea un proyecto y copia la cadena de conexión. Cambia `postgresql://` por `postgresql+psycopg://`.
 2. **Supabase:** crea un proyecto y un bucket privado `catalog`. En Storage > S3 copia endpoint, región y crea una clave.
 3. **Brevo:** verifica el correo remitente y crea una clave de API.
-4. **Catálogo:** con Docker abierto, desde la carpeta del repositorio, sube los 111 modelos una sola vez (tarda varios
-   minutos). Cambia los cinco valores entre `<>` por los de Supabase:
+4. **Catálogo:** con Docker abierto, desde la carpeta del repositorio, sube los 111 modelos una sola vez (tarda unos
+   diez minutos). En Windows basta con `deploy/subir_modelos.ps1`, que pide las claves sin guardarlas. A mano, cambia
+   los cinco valores entre `<>` por los de Supabase:
 
    ```powershell
    docker build -t nexora-catalog -f marketplace-cad-worker/tools/catalog-builder/Dockerfile marketplace-cad-worker/tools
@@ -29,8 +30,11 @@ Supabase pausa un proyecto tras una semana sin uso. Comprueba las condiciones vi
    docker run --rm -v "${PWD}/marketplace-cad-worker/tools/catalog-builder/sources/drones:/sources/drones:ro" -e S3_ENDPOINT="<endpoint>" -e S3_BUCKET="catalog" -e S3_ACCESS_KEY_ID="<id>" -e S3_SECRET_ACCESS_KEY="<secreto>" -e S3_REGION="<region>" -e CATALOG_GIT_SHA="$(git rev-parse --short=7 HEAD)" --entrypoint sh nexora-catalog -ec "catalog-builder build --group all --out /tmp/out --sources /sources && catalog-builder verify --out /tmp/out && catalog-builder upload --out /tmp/out"
    ```
 
-5. **Render:** New > Blueprint y elige este repositorio. Completa las variables que pide. `APP_BASE_URL` y
-   `CORS_ALLOWED_ORIGINS` son la dirección de Vercel; `CAD_ONDEMAND_URL` la de `nexora-models`.
+5. **Render:** New > Blueprint y elige este repositorio. Pide las claves de `nexora-models` (las del almacenamiento;
+   la API las copia sola) y las de la API: `DATABASE_URL`, `EMAIL_API_KEY`, `EMAIL_FROM`, `SEED_ADMIN_EMAIL`,
+   `SEED_ADMIN_PASSWORD`, `APP_BASE_URL` y `CORS_ALLOWED_ORIGINS` (estas dos son la dirección de Vercel). Si
+   `nexora-api` se crea en una segunda sincronización, Render no vuelve a preguntar: añádelas en *Environment*. El
+   arranque de la API está en `marketplace-backend/scripts/start_cloud.sh`.
 6. **Vercel:** importa el repositorio con *Root Directory* `marketplace-frontend` y define
    `BACKEND_INTERNAL_URL` (dirección de `nexora-api`) y `PROXY_SHARED_SECRET` (el mismo valor que `TRUSTED_PROXY_SECRET`
    en Render).
