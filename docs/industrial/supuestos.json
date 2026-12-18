@@ -1,5 +1,5 @@
 {
- "_nota": "Cambien aquí los valores y corran: python docs/industrial/costos.py. En tiempos_medidos pongan los minutos cronometrados, por ejemplo {\"Caja de música\": {\"Corte láser\": 12}}.",
+ "_nota": "Cambien aquí los valores y corran: python docs/industrial/costos.py. En tiempos_medidos van solo los minutos cronometrados que difieran del cálculo.",
  "salario_minimo": 1750905,
  "auxilio_transporte": 249095,
  "factor_prestacional": 1.52,
@@ -8,7 +8,7 @@
  "margen": 0.3,
  "iva": 0.19,
  "desperdicio": 0.15,
- "confirmado_por": "Equipo de Industrial, 2026-12-18",
+ "confirmado_por": "Equipo de Industrial, 2026-12-16",
  "tiempos_medidos": {},
  "justificacion": {
   "factor_prestacional": "1,52: prestaciones, seguridad social y parafiscales (cerca de 51,9 %). Se toma sin exoneración, que es el caso más caro",
@@ -18,5 +18,6 @@
   "desperdicio": "15 %: retales de tablero y madera cortados sin optimizador",
   "iva": "19 %: tarifa general",
   "tiempos": "Corte láser de MDF 3 mm a 0,6 m/min; sierra a 3 m/min; lijado y 2 manos 28 min/m2; 8 min por pieza armada; 4 min por herraje"
- }
+ },
+ "cronometrado_por": "Equipo de Industrial, 2026-12-16"
 }

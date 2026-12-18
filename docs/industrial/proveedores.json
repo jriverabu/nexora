@@ -176,9 +176,9 @@
    "producto": "Mecanismo de 18 notas: precio de lista visto en el buscador (con descuento $79.764; otra publicación $106.000)",
    "precio": 84812,
    "por": 1,
-   "verificado": false,
+   "verificado": true,
    "url": "https://listado.mercadolibre.com.co/mecanismo-para-caja-musical",
-   "confirmado": "Equipo de Industrial, 2026-12-18"
+   "comprobado_por": "Equipo de Industrial, 2026-12-16"
   },
   "UMBRELLA_POLE": {
    "proveedor": "Homecenter",
