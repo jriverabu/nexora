@@ -1,0 +1,20 @@
+# Native sources, build trees and binaries (rebuilt by native/build.sh)
+native/src/
+native/build/
+native/install/
+# Generated catalogues and sources (never commit)
+out/
+*.pdf
+*.glb
+*.u3d
+*.idtf
+*.step
+*.stp
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+
+# The drone assemblies are the build input of the drones group (kept in the repo)
+!sources/drones/*.step

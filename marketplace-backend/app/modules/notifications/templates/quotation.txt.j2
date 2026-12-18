@@ -1,0 +1,55 @@
+{{ c.brand }}
+{{ c.tagline }}
+
+{{ c.greeting }}
+
+Preparamos la cotización de tu {{ c.product_name }}. Revisa los detalles y, si todo está bien, confirma tu pedido.
+
+Cotización N.º {{ c.short_id }}
+Total: {{ c.total }} {{ c.currency }}
+Válida hasta el {{ c.expires_text }}
+
+CONFIRMA TU PEDIDO
+Confirmar pedido: {{ c.confirm_url }}
+El enlace abre una página donde revisas la cotización y pulsas Confirmar. No se crea ningún pedido hasta que lo hagas.
+
+TU DISEÑO
+Producto: {{ c.product_name }}
+{% for item in c.configuration -%}
+{{ item.label }}: {{ item.value }}
+{% endfor -%}
+{% if c.destination -%}
+Dirección de entrega: {{ c.destination }}
+{% endif %}
+DESGLOSE DEL PRECIO
+{% for line in c.price_lines -%}
+{{ line.label }}: {{ line.value }} {{ c.currency }}
+{% endfor -%}
+Total: {{ c.total }} {{ c.currency }}
+
+TIEMPOS DE PRODUCCIÓN Y ENTREGA
+{% for stage in c.stages -%}
+{{ stage.label }}: {{ stage.value }}
+{% endfor -%}
+{% if c.estimate_available -%}
+Fecha estimada de entrega: {{ c.delivery_date }}
+{% else -%}
+Fecha estimada de entrega: estimación no disponible
+{% endif -%}
+{{ c.disclaimer }}
+
+{% if c.delivery_mode == "ATTACHMENT" -%}
+El plano técnico de tu modelo va adjunto en PDF: vistas acotadas, lista de piezas y despiece con las medidas de cada pieza. Se abre en cualquier visor de PDF, también en el celular.
+{%- else -%}
+El PDF con el plano técnico de tu modelo es demasiado grande para adjuntarlo. Descárgalo aquí (el enlace funciona hasta el {{ c.download_expires_text }}):
+{{ c.download_url }}
+{%- endif %}
+
+CÓMO VER EL MODELO 3D
+1. El modelo 3D está en la última hoja del PDF. Ábrelo con Adobe Acrobat Reader en un computador: en el navegador o en el celular esa hoja solo muestra una imagen.
+2. Si aparece una barra amarilla, pulsa "Opciones" y luego "Confiar en este documento una vez" (o "siempre").
+{% if c.viewer_url -%}
+3. ¿No tienes Acrobat? Ver el modelo en el navegador (requiere iniciar sesión con tu cuenta): {{ c.viewer_url }}
+{% endif %}
+--
+Recibes este correo porque solicitaste una cotización en {{ c.brand }}. Si no fuiste tú, ignóralo: no se creará ningún pedido.

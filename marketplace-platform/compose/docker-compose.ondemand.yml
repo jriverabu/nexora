@@ -1,0 +1,19 @@
+# On-demand CAD service: builds the models with free measures (desk and table) that are not prebuilt.
+# Use it after docker-compose.yml and docker-compose.catalog.yml. Needs ONDEMAND_API_KEY in compose/.env (setup.ps1 writes it).
+x-ondemand: &ondemand
+  CAD_ONDEMAND_ENABLED: "true"
+  CAD_ONDEMAND_URL: http://ondemand:8081
+  CAD_ONDEMAND_API_KEY: ${ONDEMAND_API_KEY:?set ONDEMAND_API_KEY in compose/.env}
+
+services:
+  ondemand:
+    build:
+      context: ../../marketplace-cad-worker/tools
+      dockerfile: catalog-builder/Dockerfile
+    entrypoint: ["catalog-ondemand-service"]
+    environment:
+      ONDEMAND_API_KEY: ${ONDEMAND_API_KEY:?set ONDEMAND_API_KEY in compose/.env}
+  backend:
+    environment: *ondemand
+  quotation-worker:
+    environment: *ondemand

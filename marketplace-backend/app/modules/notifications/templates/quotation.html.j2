@@ -1,0 +1,105 @@
+{% extends "_layout.html.j2" %}
+{% set th = "padding: 8px 0; border-bottom: 1px solid #e5e7eb; color: #6b7280; font-size: 14px;" %}
+{% set td = "padding: 8px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; text-align: right; color: #111827;" %}
+{% set h2 = "margin: 28px 0 8px 0; font-size: 16px; color: #111827;" %}
+{% block title %}Tu cotización {{ c.short_id }}{% endblock %}
+{% block preheader %}Total {{ c.total }} {{ c.currency }}. Confírmala antes del {{ c.expires_text }}.{% endblock %}
+{% block content %}
+<p style="margin: 0 0 12px 0;">{{ c.greeting }}</p>
+<p style="margin: 0 0 20px 0;">Preparamos la cotización de tu <strong>{{ c.product_name }}</strong>. Revisa los detalles y, si todo está bien, confirma tu pedido.</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px;">
+  <tr>
+    <td style="padding: 18px 20px;">
+      <div style="font-size: 13px; color: #6b7280;">Cotización N.º {{ c.short_id }}</div>
+      <div style="font-size: 26px; font-weight: bold; color: #111827; padding: 4px 0;">{{ c.total }} {{ c.currency }}</div>
+      <div style="font-size: 14px; color: #374151;">
+{% if c.estimate_available %}
+        Entrega estimada: <strong>{{ c.delivery_date }}</strong>
+{% else %}
+        Entrega estimada: estimación no disponible
+{% endif %}
+      </div>
+      <div style="font-size: 13px; color: #6b7280; padding-top: 4px;">Válida hasta el {{ c.expires_text }}</div>
+    </td>
+  </tr>
+</table>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0 8px 0;">
+  <tr>
+    <td align="center" bgcolor="#111827" style="border-radius: 6px;">
+      <a href="{{ c.confirm_url }}" style="display: inline-block; padding: 13px 28px; font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: bold; color: #ffffff; text-decoration: none; border-radius: 6px;">Confirmar pedido</a>
+    </td>
+  </tr>
+</table>
+<p style="margin: 0; font-size: 13px; color: #6b7280;">El botón abre una página donde revisas la cotización y pulsas Confirmar. No se crea ningún pedido hasta que lo hagas.</p>
+
+<h2 style="{{ h2 }}">Tu diseño</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td style="{{ th }}">Producto</td><td style="{{ td }}">{{ c.product_name }}</td></tr>
+{% for item in c.configuration %}
+  <tr><td style="{{ th }}">{{ item.label }}</td><td style="{{ td }}">{{ item.value }}</td></tr>
+{% endfor %}
+{% if c.destination %}
+  <tr><td style="{{ th }}">Dirección de entrega</td><td style="{{ td }}">{{ c.destination }}</td></tr>
+{% endif %}
+</table>
+
+<h2 style="{{ h2 }}">Desglose del precio</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+{% for line in c.price_lines %}
+  <tr><td style="{{ th }}">{{ line.label }}</td><td style="{{ td }}">{{ line.value }} {{ c.currency }}</td></tr>
+{% endfor %}
+  <tr>
+    <td style="padding: 10px 0; font-size: 15px; font-weight: bold; color: #111827;">Total</td>
+    <td style="padding: 10px 0; font-size: 15px; font-weight: bold; color: #111827; text-align: right;">{{ c.total }} {{ c.currency }}</td>
+  </tr>
+</table>
+
+<h2 style="{{ h2 }}">Tiempos de producción y entrega</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+{% for stage in c.stages %}
+  <tr><td style="{{ th }}">{{ stage.label }}</td><td style="{{ td }}">{{ stage.value }}</td></tr>
+{% endfor %}
+  <tr>
+    <td style="padding: 10px 0; font-size: 14px; font-weight: bold; color: #111827;">Fecha estimada de entrega</td>
+{% if c.estimate_available %}
+    <td style="padding: 10px 0; font-size: 14px; font-weight: bold; color: #111827; text-align: right;">{{ c.delivery_date }}</td>
+{% else %}
+    <td style="padding: 10px 0; font-size: 14px; color: #111827; text-align: right;">estimación no disponible</td>
+{% endif %}
+  </tr>
+</table>
+<p style="margin: 8px 0 0 0; font-size: 12px; color: #6b7280;">{{ c.disclaimer }}</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top: 24px; border-left: 3px solid #9ca3af;">
+  <tr>
+    <td style="padding: 4px 0 4px 12px; font-size: 14px; color: #374151;">
+{% if c.delivery_mode == "ATTACHMENT" %}
+      El <strong>plano técnico</strong> de tu modelo va adjunto en PDF: vistas acotadas, lista de piezas y despiece con las medidas de cada pieza. Se abre en cualquier visor de PDF, también en el celular.
+{% else %}
+      El PDF con el plano técnico de tu modelo es demasiado grande para adjuntarlo. <a href="{{ c.download_url }}" style="color: #111827; font-weight: bold;">Descargar el PDF</a> (el enlace funciona hasta el {{ c.download_expires_text }}).
+{% endif %}
+    </td>
+  </tr>
+</table>
+<h2 style="{{ h2 }}">Cómo ver el modelo 3D</h2>
+<ol style="margin: 0; padding-left: 20px; font-size: 14px; color: #374151;">
+  <li style="padding-bottom: 4px;">El modelo 3D está en la <strong>última hoja</strong> del PDF. Ábrelo con <strong>Adobe Acrobat Reader</strong> en un computador: en el navegador o en el celular esa hoja solo muestra una imagen.</li>
+  <li style="padding-bottom: 4px;">Si aparece una barra amarilla, pulsa <strong>Opciones</strong> y luego <strong>Confiar en este documento una vez</strong> (o <strong>siempre</strong>).</li>
+{% if c.viewer_url %}
+  <li>¿No tienes Acrobat? Mira el modelo en el navegador con el botón de abajo.</li>
+{% endif %}
+</ol>
+{% if c.viewer_url %}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 16px 0 8px 0;">
+  <tr>
+    <td align="center" bgcolor="#374151" style="border-radius: 6px;">
+      <a href="{{ c.viewer_url }}" style="display: inline-block; padding: 11px 24px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; color: #ffffff; text-decoration: none; border-radius: 6px;">Ver el modelo en el navegador</a>
+    </td>
+  </tr>
+</table>
+<p style="margin: 0; font-size: 13px; color: #6b7280;">Esa página requiere iniciar sesión con tu cuenta.</p>
+{% endif %}
+{% endblock %}
+{% block footer %}Recibes este correo porque solicitaste una cotización en {{ c.brand }}. Si no fuiste tú, ignóralo: no se creará ningún pedido.{% endblock %}
