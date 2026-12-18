@@ -162,8 +162,8 @@ BOARDS = {
 }
 
 
-def build_board(name, circuit, places, width, height, off_board):
-    board = pcbnew.NewBoard(str(name))
+def build_board(folder, name, circuit, places, width, height, off_board):
+    board = pcbnew.NewBoard(str(folder / f"{name}.kicad_pcb"))
     codes = {}
     for net, pins in nets(circuit).items():
         if sum(p.split(".")[0] not in off_board for p in pins) < 2:
@@ -414,7 +414,7 @@ def main():
         erc = folder / "erc.json"
         cli("sch", "erc", "--format", "json", "--severity-error", "-o", erc, folder / f"{name}.kicad_sch")
 
-        board, codes = build_board(name, circuit, places, width, height, off_board)
+        board, codes = build_board(folder, name, circuit, places, width, height, off_board)
         pads = pads_of(board)
         tracks, vias = add_tracks(board, codes, pads, width, height)
         ground_plane(board, codes["GND"], width, height)
