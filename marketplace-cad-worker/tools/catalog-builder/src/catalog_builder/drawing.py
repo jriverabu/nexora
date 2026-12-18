@@ -17,6 +17,7 @@ estimated: a dimension is the axis-aligned envelope of the geometry, and the not
 
 from __future__ import annotations
 
+import math
 import re
 import zlib
 from collections.abc import Mapping, Sequence
@@ -37,7 +38,15 @@ PT_PER_MM = 72.0 / 25.4
 BRAND = "Nexora"
 
 # Standard reduction scales (ISO 5455), 1:n.
-STANDARD_SCALES = (1, 2, 2.5, 5, 10, 15, 20, 25, 50, 75, 100, 200)
+# Reduction scales preferred by ISO 5455.
+STANDARD_SCALES = (1, 2, 5, 10, 20, 50, 100, 200)
+# Material and general tolerance (ISO 2768) of each template, shown in the title block.
+TITLE_DATA = {
+    "drone-frame": ("PETG-CF o placa de fibra de carbono", "ISO 2768-m"),
+    "music-box": ("Madera fina; pasador de acero", "ISO 2768-m"),
+    "interior-study": ("Tablero MDF y herrajes comerciales", "ISO 2768-c"),
+    "exterior-study": ("Madera tratada o acero; herrajes", "ISO 2768-c"),
+}
 
 # Frame and zones (points).
 FRAME = (20.0, 20.0, PAGE_W - 20.0, PAGE_H - 20.0)
@@ -352,6 +361,21 @@ def _frame(c: Canvas) -> None:
     c.rect(x0 + 4, y0 + 4, x1 - x0 - 8, y1 - y0 - 8)
 
 
+def _first_angle_symbol(c: Canvas, x: float, y: float, r: float) -> None:
+    """First angle projection symbol of ISO 5456-2: a truncated cone and, to its right, its left view."""
+    c.gray(0.0)
+    c.stroke_width(0.5)
+    small, length = r * 0.5, r * 2.2
+    corners = ((x, y - small), (x + length, y - r), (x + length, y + r), (x, y + small))
+    for (ax, ay), (bx, by) in zip(corners, corners[1:] + corners[:1]):
+        c.line(ax, ay, bx, by)
+    cx = x + length + r * 1.6
+    for radius in (small, r):
+        points = [(cx + radius * math.cos(i * math.pi / 12), y + radius * math.sin(i * math.pi / 12)) for i in range(25)]
+        for (ax, ay), (bx, by) in zip(points, points[1:]):
+            c.line(ax, ay, bx, by)
+
+
 def _title_block(c: Canvas, info: SheetInfo, scale: str, sheet: int, sheets: int, title: str) -> None:
     x0, y0, x1, y1 = TITLE_BLOCK
     c.gray(0.0, 1.0)
@@ -360,14 +384,17 @@ def _title_block(c: Canvas, info: SheetInfo, scale: str, sheet: int, sheets: int
     c.fill_rgb((0.07, 0.09, 0.15))
     c.rect(x0, y1 - 24, x1 - x0, 24, fill=True, stroke=False)
     c.raw(b"1 g BT /F2 11.0 Tf %.2f %.2f Td %s Tj ET\n" % (x0 + 8, y1 - 16, _pdf_text(f"{BRAND} · {title}")))
+    material, tolerance = TITLE_DATA.get(info.template_id, ("Según lista de piezas", "ISO 2768-c"))
+    shown = f"{scale} (impreso en A4)" if scale.startswith("1:") else scale
     rows = [
         ("Producto", info.product_name),
         ("Plantilla / clave", f"{info.template_id} / {info.key}"),
-        ("Escala", f"{scale} (impreso en A4)" if scale.startswith("1:") else scale),
-        ("Unidades", "milímetros (mm)"),
-        ("Proyección", "Primer diedro (sistema europeo, ISO 128)"),
-        ("Versión del catálogo", info.version or "-"),
-        ("Fecha de generación", info.date or "-"),
+        ("Escala / unidades", f"{shown} / mm"),
+        ("Proyección", "Primer diedro (ISO 5456-2)"),
+        ("Material", material),
+        ("Tolerancia general", tolerance),
+        ("Dibujó / Revisó", "Generado por Nexora / ________"),
+        ("Versión / fecha", f"{info.version or '-'} / {info.date or '-'}"),
         ("Hoja", f"{sheet} de {sheets}"),
     ]
     row_h = (y1 - 24 - y0) / len(rows)
@@ -385,6 +412,7 @@ def _title_block(c: Canvas, info: SheetInfo, scale: str, sheet: int, sheets: int
         )
     c.gray(0.6)
     c.line(x0 + label_w - 5, y0, x0 + label_w - 5, y1 - 24)
+    _first_angle_symbol(c, x1 - 40.0, y1 - 24 - 3.5 * row_h, row_h * 0.38)
 
 
 def _notes(c: Canvas, info: SheetInfo, size: tuple[float, float, float], n_parts: int, n_kinds: int) -> None:
@@ -880,8 +908,11 @@ def nesting_sheet(
     )
     columns = 2 if len(plan.sheets) > 1 else 1
     cell_w = (x1 - x0 - 20.0 * (columns - 1)) / columns
-    scale = min(cell_w / SHEET_LENGTH_MM, 230.0 / SHEET_WIDTH_MM)
     top = PAGE_H - 100.0
+    # Every row of boards stays above the title block.
+    rows_needed = max(1, math.ceil(min(len(plan.sheets), 6) / columns))
+    cell_h = (top - TITLE_BLOCK[3] - 6.0) / rows_needed - 24.0
+    scale = min(cell_w / SHEET_LENGTH_MM, cell_h / SHEET_WIDTH_MM)
     for index, one in enumerate(plan.sheets[:6]):
         col, row = index % columns, index // columns
         ox = x0 + col * (cell_w + 20.0)

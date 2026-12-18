@@ -10,8 +10,11 @@ Una configuración de cada familia, en `paquetes/<familia>/`:
 | `-lista-de-piezas.csv` | Piezas y cantidades |
 
 La parametrización editable es el código de `marketplace-cad-worker/tools/`. La aplicación genera los mismos planos para
-cualquier otra configuración. Los planos no están certificados contra una norma de dibujo (ISO 128, NTC): revísenlos
-antes de fabricar.
+cualquier otra configuración.
+
+El rótulo sigue ISO 7200 en lo esencial y declara primer diedro (ISO 5456-2), escalas de ISO 5455, material y
+tolerancia general ISO 2768. La casilla «Revisó» queda en blanco: la firma quien los revise antes de fabricar. No se
+acotan taladros ni radios uno a uno (el STEP tiene la geometría exacta) ni se hizo una verificación formal de norma.
 
 Para regenerar los paquetes, desde la raíz del repositorio y con el catálogo ya construido (PowerShell, proyecto de
 Compose `nexora`):

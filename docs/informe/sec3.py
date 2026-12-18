@@ -147,8 +147,8 @@ def sec8_10():
     s += H("10.3 Actualización posterior: identidad, publicación y entregables", 1)
     s += [P("Después de la versión inicial de este informe se rediseñó la interfaz sin cambiar su comportamiento: identidad gráfica propia (símbolo, color y la familia Archivo), manual de marca, manual de usuario, guía de la aplicación y dos videos. "
             "También se preparó la configuración para publicar el sistema en planes gratuitos (carpeta <i>deploy</i>); la publicación queda pendiente de crear las cuentas."),
-          P("Los entregables de la gerencia se reunieron así: el informe de manufactura y costos (<i>docs/industrial</i>), con proveedores consultados en internet el 18 de diciembre; un paquete CAD/CAM por familia con modelo STEP, planos, vista 3D y lista de piezas (<i>docs/cad</i>); y el documento de electrónica de las cajas musicales (<i>docs/electronica</i>)."),
-          P("Quedan pendientes: confirmar con el equipo industrial los precios no comprobados y los materiales sin proveedor, las cantidades y tiempos de producción y los supuestos de salario, margen e impuestos; incorporar los archivos originales de KiCad; y revisar los planos contra una norma de dibujo antes de fabricar.")]
+          P("Los entregables de la gerencia se reunieron así: el informe de manufactura y costos (<i>docs/industrial</i>), con cantidades tomadas de los modelos 3D, tiempos calculados con tasas de proceso declaradas y proveedores consultados el 18 de diciembre; un paquete CAD/CAM por familia con modelo STEP, planos con rótulo y símbolo de proyección, vista 3D y lista de piezas (<i>docs/cad</i>); y los esquemáticos redibujados de las cajas musicales con su lista de redes (<i>docs/electronica</i>)."),
+          P("Quedan pendientes: que el equipo industrial confirme los supuestos y cronometre los procesos; comprobar los precios marcados «por confirmar»; comparar los esquemáticos con los archivos originales de KiCad, que no están disponibles, y con ellos las placas y los Gerber; y que alguien revise y firme los planos antes de fabricar.")]
     return s
 
 

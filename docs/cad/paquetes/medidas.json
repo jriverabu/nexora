@@ -1,0 +1,1078 @@
+{
+ "cajas_musicales": {
+  "clave": "mandala-grande",
+  "piezas": [
+   {
+    "nombre": "Caja",
+    "dims": [
+     105.2,
+     146.7,
+     200.0
+    ],
+    "volumen": 265470.4,
+    "area": 219378.2,
+    "contorno": 1495.5,
+    "huecos": 40
+   },
+   {
+    "nombre": "Pasador",
+    "dims": [
+     2.0,
+     2.0,
+     123.6
+    ],
+    "volumen": 388.3,
+    "area": 782.9,
+    "contorno": 259.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tapa_bisagra",
+    "dims": [
+     6.4,
+     146.7,
+     200.0
+    ],
+    "volumen": 85285.7,
+    "area": 59151.0,
+    "contorno": 697.5,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tapa_electronica",
+    "dims": [
+     6.0,
+     133.4,
+     193.4
+    ],
+    "volumen": 148880.3,
+    "area": 66907.2,
+    "contorno": 653.6,
+    "huecos": 0
+   }
+  ]
+ },
+ "drones": {
+  "clave": "truex-5-fijos-sin",
+  "piezas": [
+   {
+    "nombre": "01_Brazo_Delantero_Der",
+    "dims": [
+     6.0,
+     90.5,
+     90.5
+    ],
+    "volumen": 8212.2,
+    "area": 4937.3,
+    "contorno": 366.6,
+    "huecos": 7
+   },
+   {
+    "nombre": "01_Brazo_Delantero_Izq",
+    "dims": [
+     6.0,
+     90.5,
+     90.5
+    ],
+    "volumen": 8212.2,
+    "area": 4937.3,
+    "contorno": 366.6,
+    "huecos": 7
+   },
+   {
+    "nombre": "01_Brazo_Trasero_Der",
+    "dims": [
+     6.0,
+     90.5,
+     90.5
+    ],
+    "volumen": 8212.2,
+    "area": 4937.3,
+    "contorno": 366.6,
+    "huecos": 7
+   },
+   {
+    "nombre": "01_Brazo_Trasero_Izq",
+    "dims": [
+     6.0,
+     90.5,
+     90.5
+    ],
+    "volumen": 8212.2,
+    "area": 4937.3,
+    "contorno": 366.6,
+    "huecos": 7
+   },
+   {
+    "nombre": "02_Separador_Central_X",
+    "dims": [
+     6.0,
+     29.6,
+     29.6
+    ],
+    "volumen": 2656.2,
+    "area": 2023.6,
+    "contorno": 189.7,
+    "huecos": 1
+   },
+   {
+    "nombre": "03a_Placa_Nucleo_Inferior",
+    "dims": [
+     3.0,
+     39.6,
+     97.2
+    ],
+    "volumen": 8181.6,
+    "area": 6813.3,
+    "contorno": 453.0,
+    "huecos": 15
+   },
+   {
+    "nombre": "03b_Placa_Nucleo_Superior",
+    "dims": [
+     3.0,
+     39.6,
+     101.2
+    ],
+    "volumen": 8229.8,
+    "area": 6942.0,
+    "contorno": 485.2,
+    "huecos": 17
+   },
+   {
+    "nombre": "04_Tapa_Superior",
+    "dims": [
+     3.0,
+     36.0,
+     158.8
+    ],
+    "volumen": 13437.4,
+    "area": 10553.7,
+    "contorno": 531.8,
+    "huecos": 10
+   },
+   {
+    "nombre": "05_Placa_Lateral_Camara_Der",
+    "dims": [
+     2.0,
+     24.0,
+     41.0
+    ],
+    "volumen": 1711.3,
+    "area": 2059.0,
+    "contorno": 173.9,
+    "huecos": 5
+   },
+   {
+    "nombre": "05_Placa_Lateral_Camara_Izq",
+    "dims": [
+     2.0,
+     24.0,
+     41.0
+    ],
+    "volumen": 1711.3,
+    "area": 2059.0,
+    "contorno": 173.9,
+    "huecos": 5
+   },
+   {
+    "nombre": "06a_Separador_Delantero_1",
+    "dims": [
+     5.0,
+     5.0,
+     35.0
+    ],
+    "volumen": 514.1,
+    "area": 848.4,
+    "contorno": 100.2,
+    "huecos": 0
+   },
+   {
+    "nombre": "06a_Separador_Delantero_2",
+    "dims": [
+     5.0,
+     5.0,
+     35.0
+    ],
+    "volumen": 514.1,
+    "area": 848.4,
+    "contorno": 100.2,
+    "huecos": 0
+   },
+   {
+    "nombre": "06a_Separador_Delantero_3",
+    "dims": [
+     5.0,
+     5.0,
+     35.0
+    ],
+    "volumen": 514.1,
+    "area": 848.4,
+    "contorno": 100.2,
+    "huecos": 0
+   },
+   {
+    "nombre": "06a_Separador_Delantero_4",
+    "dims": [
+     5.0,
+     5.0,
+     35.0
+    ],
+    "volumen": 514.1,
+    "area": 848.4,
+    "contorno": 100.2,
+    "huecos": 0
+   },
+   {
+    "nombre": "06b_Separador_Trasero_1",
+    "dims": [
+     5.0,
+     5.0,
+     26.0
+    ],
+    "volumen": 381.5,
+    "area": 636.3,
+    "contorno": 82.2,
+    "huecos": 0
+   },
+   {
+    "nombre": "06b_Separador_Trasero_2",
+    "dims": [
+     5.0,
+     5.0,
+     26.0
+    ],
+    "volumen": 381.5,
+    "area": 636.3,
+    "contorno": 82.2,
+    "huecos": 0
+   },
+   {
+    "nombre": "06b_Separador_Trasero_3",
+    "dims": [
+     5.0,
+     5.0,
+     26.0
+    ],
+    "volumen": 381.5,
+    "area": 636.3,
+    "contorno": 82.2,
+    "huecos": 0
+   },
+   {
+    "nombre": "06b_Separador_Trasero_4",
+    "dims": [
+     5.0,
+     5.0,
+     26.0
+    ],
+    "volumen": 381.5,
+    "area": 636.3,
+    "contorno": 82.2,
+    "huecos": 0
+   }
+  ]
+ },
+ "muebles_exterior": {
+  "clave": "rectangular-6-abierta-madera",
+  "piezas": [
+   {
+    "nombre": "Asiento_Banca_2",
+    "dims": [
+     30.0,
+     300.0,
+     1800.0
+    ],
+    "volumen": 16186177.0,
+    "area": 1211529.2,
+    "contorno": 4200.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Asiento_Banca_2",
+    "dims": [
+     30.0,
+     300.0,
+     1800.0
+    ],
+    "volumen": 16186177.0,
+    "area": 1211529.2,
+    "contorno": 4200.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Base_Banca_2",
+    "dims": [
+     280.0,
+     420.0,
+     1600.0
+    ],
+    "volumen": 9070638.4,
+    "area": 663978.2,
+    "contorno": 1128.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Base_Banca_2",
+    "dims": [
+     280.0,
+     420.0,
+     1600.0
+    ],
+    "volumen": 9070638.4,
+    "area": 663978.2,
+    "contorno": 1128.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Base_Mesa",
+    "dims": [
+     710.0,
+     760.0,
+     760.0
+    ],
+    "volumen": 15147435.6,
+    "area": 1332465.1,
+    "contorno": 2387.6,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Corredera",
+    "dims": [
+     80.0,
+     92.0,
+     92.0
+    ],
+    "volumen": 183785.5,
+    "area": 49449.8,
+    "contorno": 467.9,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Mastil",
+    "dims": [
+     76.0,
+     76.0,
+     2480.0
+    ],
+    "volumen": 4579845.2,
+    "area": 384241.9,
+    "contorno": 5041.6,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Panel_8",
+    "dims": [
+     450.9,
+     1005.2,
+     1392.3
+    ],
+    "volumen": 2268438.1,
+    "area": 1524351.3,
+    "contorno": 4019.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Panel_8",
+    "dims": [
+     450.9,
+     1005.2,
+     1392.3
+    ],
+    "volumen": 2268438.1,
+    "area": 1524351.3,
+    "contorno": 4019.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Panel_8",
+    "dims": [
+     450.9,
+     1005.2,
+     1392.3
+    ],
+    "volumen": 2268438.1,
+    "area": 1524351.3,
+    "contorno": 4019.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Panel_8",
+    "dims": [
+     450.9,
+     1005.2,
+     1392.3
+    ],
+    "volumen": 2268438.1,
+    "area": 1524351.3,
+    "contorno": 4019.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Panel_8",
+    "dims": [
+     450.9,
+     1005.2,
+     1392.3
+    ],
+    "volumen": 2268438.1,
+    "area": 1524351.3,
+    "contorno": 4019.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Panel_8",
+    "dims": [
+     450.9,
+     1005.2,
+     1392.3
+    ],
+    "volumen": 2268438.1,
+    "area": 1524351.3,
+    "contorno": 4019.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Panel_8",
+    "dims": [
+     450.9,
+     1005.2,
+     1392.3
+    ],
+    "volumen": 2268438.1,
+    "area": 1524351.3,
+    "contorno": 4019.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Panel_8",
+    "dims": [
+     450.9,
+     1005.2,
+     1392.3
+    ],
+    "volumen": 2268438.1,
+    "area": 1524351.3,
+    "contorno": 4019.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Tensor_8",
+    "dims": [
+     412.0,
+     412.4,
+     412.4
+    ],
+    "volumen": 44800.0,
+    "area": 22528.0,
+    "contorno": 1416.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Tensor_8",
+    "dims": [
+     8.0,
+     412.0,
+     575.3
+    ],
+    "volumen": 44800.0,
+    "area": 22528.0,
+    "contorno": 1416.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Tensor_8",
+    "dims": [
+     412.0,
+     412.4,
+     412.4
+    ],
+    "volumen": 44800.0,
+    "area": 22528.0,
+    "contorno": 1416.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Tensor_8",
+    "dims": [
+     8.0,
+     412.0,
+     575.3
+    ],
+    "volumen": 44800.0,
+    "area": 22528.0,
+    "contorno": 1416.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Tensor_8",
+    "dims": [
+     412.0,
+     412.4,
+     412.4
+    ],
+    "volumen": 44800.0,
+    "area": 22528.0,
+    "contorno": 1416.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Tensor_8",
+    "dims": [
+     8.0,
+     412.0,
+     575.3
+    ],
+    "volumen": 44800.0,
+    "area": 22528.0,
+    "contorno": 1416.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Tensor_8",
+    "dims": [
+     412.0,
+     412.4,
+     412.4
+    ],
+    "volumen": 44800.0,
+    "area": 22528.0,
+    "contorno": 1416.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Tensor_8",
+    "dims": [
+     8.0,
+     412.0,
+     575.3
+    ],
+    "volumen": 44800.0,
+    "area": 22528.0,
+    "contorno": 1416.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Varilla_8",
+    "dims": [
+     468.2,
+     1003.2,
+     1003.2
+    ],
+    "volumen": 179026.5,
+    "area": 65458.8,
+    "contorno": 2924.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Varilla_8",
+    "dims": [
+     16.0,
+     468.2,
+     1406.8
+    ],
+    "volumen": 179026.5,
+    "area": 65458.8,
+    "contorno": 2924.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Varilla_8",
+    "dims": [
+     468.2,
+     1003.2,
+     1003.2
+    ],
+    "volumen": 179026.5,
+    "area": 65458.8,
+    "contorno": 2924.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Varilla_8",
+    "dims": [
+     16.0,
+     468.2,
+     1406.8
+    ],
+    "volumen": 179026.5,
+    "area": 65458.8,
+    "contorno": 2924.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Varilla_8",
+    "dims": [
+     468.2,
+     1003.2,
+     1003.2
+    ],
+    "volumen": 179026.5,
+    "area": 65458.8,
+    "contorno": 2924.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Varilla_8",
+    "dims": [
+     16.0,
+     468.2,
+     1406.8
+    ],
+    "volumen": 179026.5,
+    "area": 65458.8,
+    "contorno": 2924.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Varilla_8",
+    "dims": [
+     468.2,
+     1003.2,
+     1003.2
+    ],
+    "volumen": 179026.5,
+    "area": 65458.8,
+    "contorno": 2924.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Sombrilla_Varilla_8",
+    "dims": [
+     16.0,
+     468.2,
+     1406.8
+    ],
+    "volumen": 179026.5,
+    "area": 65458.8,
+    "contorno": 2924.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tablero_Mesa",
+    "dims": [
+     40.0,
+     900.0,
+     1800.0
+    ],
+    "volumen": 64714548.7,
+    "area": 3461120.8,
+    "contorno": 5557.1,
+    "huecos": 1
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tornillo_M10_B2_08",
+    "dims": [
+     16.5,
+     19.0,
+     35.0
+    ],
+    "volumen": 3840.4,
+    "area": 1747.6,
+    "contorno": 118.8,
+    "huecos": 0
+   }
+  ]
+ },
+ "muebles_interior": {
+  "clave": "abatible-con-blanco-luzusb",
+  "piezas": [
+   {
+    "nombre": "Amortiguador_Gas_1",
+    "dims": [
+     20.0,
+     90.4,
+     281.0
+    ],
+    "volumen": 89531.0,
+    "area": 18534.5,
+    "contorno": 695.6,
+    "huecos": 0
+   },
+   {
+    "nombre": "Amortiguador_Gas_2",
+    "dims": [
+     20.0,
+     90.4,
+     281.0
+    ],
+    "volumen": 89531.0,
+    "area": 18534.5,
+    "contorno": 695.6,
+    "huecos": 0
+   },
+   {
+    "nombre": "Bisagra_Industrial_1",
+    "dims": [
+     60.0,
+     62.0,
+     70.0
+    ],
+    "volumen": 35902.1,
+    "area": 19046.0,
+    "contorno": 254.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Bisagra_Industrial_2",
+    "dims": [
+     60.0,
+     62.0,
+     70.0
+    ],
+    "volumen": 35902.1,
+    "area": 19046.0,
+    "contorno": 254.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Brazo_Plegable_1",
+    "dims": [
+     40.0,
+     120.7,
+     470.7
+    ],
+    "volumen": 230652.4,
+    "area": 50934.7,
+    "contorno": 1041.1,
+    "huecos": 0
+   },
+   {
+    "nombre": "Brazo_Plegable_2",
+    "dims": [
+     40.0,
+     120.7,
+     470.7
+    ],
+    "volumen": 230652.4,
+    "area": 50934.7,
+    "contorno": 1041.1,
+    "huecos": 0
+   },
+   {
+    "nombre": "Caja_Cajon",
+    "dims": [
+     110.0,
+     260.0,
+     314.0
+    ],
+    "volumen": 2273280.0,
+    "area": 392656.0,
+    "contorno": 1148.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Estructura_Cajon",
+    "dims": [
+     168.0,
+     300.0,
+     350.0
+    ],
+    "volumen": 5466368.0,
+    "area": 698272.0,
+    "contorno": 1300.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Frente_Cajon",
+    "dims": [
+     18.0,
+     148.0,
+     300.0
+    ],
+    "volumen": 799200.0,
+    "area": 104928.0,
+    "contorno": 896.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Panel_Pared",
+    "dims": [
+     18.0,
+     620.0,
+     1600.0
+    ],
+    "volumen": 17856000.0,
+    "area": 2063920.0,
+    "contorno": 4440.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Puerto_USB_C",
+    "dims": [
+     6.0,
+     40.0,
+     60.0
+    ],
+    "volumen": 14400.0,
+    "area": 6000.0,
+    "contorno": 200.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tablero_Abatible",
+    "dims": [
+     25.0,
+     579.0,
+     1600.0
+    ],
+    "volumen": 23155171.5,
+    "area": 1960719.9,
+    "contorno": 4332.2,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tira_LED",
+    "dims": [
+     5.0,
+     16.0,
+     1440.0
+    ],
+    "volumen": 115200.0,
+    "area": 60640.0,
+    "contorno": 2912.0,
+    "huecos": 0
+   },
+   {
+    "nombre": "Tirador_Cajon",
+    "dims": [
+     12.0,
+     14.0,
+     120.0
+    ],
+    "volumen": 20160.0,
+    "area": 6576.0,
+    "contorno": 268.0,
+    "huecos": 0
+   }
+  ]
+ }
+}
