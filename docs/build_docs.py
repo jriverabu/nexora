@@ -476,10 +476,11 @@ def app_guide():
         p("python docs/build_docs.py", CODE),
         p("Los videos se graban con <b>docs/video/record.mjs</b> (modos demo y completo). Necesita Google Chrome, "
           "ffmpeg, la aplicación encendida y un archivo de cuentas de prueba indicado en NEXORA_CREDS."),
+        p("El video de venta está hecho con Remotion en <b>docs/video/promo</b>: npm install y npm run render."),
         *h1("Alcance y limitaciones"),
         *table([["Tema", "Estado actual"],
-                ["Publicación en internet", "La instalación descrita es local. Faltan dominio, HTTPS, claves propias, un proveedor de correo y almacenamiento gestionado."],
-                ["Precios y proveedores", "Son datos de referencia. Costos indirectos, margen e impuestos están en cero hasta que se configuren."],
+                ["Publicación en internet", "Preparada para planes gratuitos: Vercel (web), Render (API y generador), Neon (base de datos), Supabase (archivos) y Brevo (correo). Pasos en deploy/README.md. Los servicios gratuitos se duermen tras 15 minutos sin visitas."],
+                ["Precios y proveedores", "Son datos de referencia. La publicación carga en pesos los del informe de manufactura y costos; la instalación local arranca sin costos indirectos, margen ni impuestos."],
                 ["Plano DWG", "Se genera aparte, en un equipo Windows con AutoCAD."],
                 ["Autodesk Inventor", "La integración no está incluida; los modelos se generan con código."],
                 ["Integración continua", "Los flujos de CI de cada carpeta no se ejecutan en el repositorio único."],
