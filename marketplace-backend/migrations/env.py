@@ -5,6 +5,7 @@ import os
 from alembic import context
 from sqlalchemy import create_engine, pool
 
+from app.core.config import psycopg_url
 from app.infrastructure.persistence.registry import Base
 
 config = context.config
@@ -15,7 +16,7 @@ def get_url() -> str:
     url = context.get_x_argument(as_dictionary=True).get("url") or os.environ.get("DATABASE_URL")
     if not url:
         raise SystemExit("DATABASE_URL is not set. Export it or pass -x url=<database url>.")
-    return url
+    return psycopg_url(url)
 
 
 def run_migrations_offline() -> None:

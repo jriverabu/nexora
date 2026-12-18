@@ -405,3 +405,11 @@ def test_an_unknown_addressing_style_stops_startup(
     with pytest.raises(ValidationError) as raised:
         Settings(_env_file=None)
     assert "S3_ADDRESSING_STYLE" in format_validation_error(raised.value)
+
+
+def test_database_url_as_hosting_providers_show_it() -> None:
+    from app.core.config import psycopg_url
+
+    assert psycopg_url(" postgresql://u:p@host/db\n") == "postgresql+psycopg://u:p@host/db"
+    assert psycopg_url("postgresql+psycopg://u:p@host/db") == "postgresql+psycopg://u:p@host/db"
+    assert psycopg_url("mysql://x") == "mysql://x"

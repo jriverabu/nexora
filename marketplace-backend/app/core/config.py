@@ -33,6 +33,14 @@ WEEKDAY_CODES = ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
 BREVO_MAX_ATTACHMENT_BYTES = 3_500_000
 
 
+def psycopg_url(url: str) -> str:
+    """Accept the connection string as hosting providers show it (``postgresql://``), with stray spaces."""
+    url = url.strip()
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql://")
+    return url
+
+
 class SettingsError(RuntimeError):
     """Raised when the environment does not contain a valid configuration."""
 
@@ -232,9 +240,10 @@ class Settings(BaseSettings):
     @field_validator("DATABASE_URL")
     @classmethod
     def _database_url_is_postgres_psycopg(cls, value: SecretStr) -> SecretStr:
-        if not value.get_secret_value().startswith("postgresql+psycopg://"):
+        url = psycopg_url(value.get_secret_value())
+        if not url.startswith("postgresql+psycopg://"):
             raise ValueError("must start with 'postgresql+psycopg://' (PostgreSQL via psycopg 3)")
-        return value
+        return SecretStr(url)
 
     @field_validator("CATALOG_REQUIRED_TEMPLATES")
     @classmethod
