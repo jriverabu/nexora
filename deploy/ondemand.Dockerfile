@@ -19,7 +19,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY catalog-builder/native/build.sh native/build.sh
-RUN PREFIX=/opt/u3d native/build.sh
+RUN PREFIX=/opt/u3d sh native/build.sh
 
 # ---- Stage 2: runtime base (system libraries, converter, Python environment without the project) ---
 # ubuntu:24.04
