@@ -6,6 +6,7 @@ VTK picks an EGL or OSMesa off-screen context when there is no X display, so thi
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,10 @@ from vtk.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray
 
 from catalog_builder.mesh import FloatArray, Model
 from catalog_builder.views import FOV_DEG, View, camera_frame, orbit
+
+# Smaller, less smoothed images for a host with little memory (the on-demand service on a free instance).
+LOW_MEMORY = os.environ.get("CATALOG_LOW_MEMORY") == "1"
+MULTI_SAMPLES = 4 if LOW_MEMORY else 8
 
 
 def _polydata(vertices: np.ndarray, faces: np.ndarray, normals: np.ndarray | None) -> vtk.vtkPolyData:
@@ -58,7 +63,7 @@ def render_ortho_png(
     path: Path,
     mm_per_px: float,
     margin_mm: float = 0.0,
-    max_px: int = 3000,
+    max_px: int = 1500 if LOW_MEMORY else 3000,
 ) -> OrthoImage:
     """Technical view: parallel projection, light faces in the part colour, black crease and silhouette lines.
 
@@ -132,7 +137,7 @@ def render_ortho_png(
 
     win = vtk.vtkRenderWindow()
     win.SetOffScreenRendering(1)
-    win.SetMultiSamples(8)
+    win.SetMultiSamples(MULTI_SAMPLES)
     win.AddRenderer(ren)
     win.SetSize(width_px, height_px)
     win.Render()
@@ -151,7 +156,7 @@ def render_png(
     model: Model,
     view: View,
     path: Path,
-    size: tuple[int, int] = (1600, 1100),
+    size: tuple[int, int] = (1000, 690) if LOW_MEMORY else (1600, 1100),
     zoom: float = 1.0,
     edges: bool = False,
 ) -> Path:
@@ -186,7 +191,7 @@ def render_png(
 
     win = vtk.vtkRenderWindow()
     win.SetOffScreenRendering(1)
-    win.SetMultiSamples(8)
+    win.SetMultiSamples(MULTI_SAMPLES)
     win.AddRenderer(ren)
     win.SetSize(*size)
     win.Render()

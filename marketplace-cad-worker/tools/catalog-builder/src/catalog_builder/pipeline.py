@@ -47,7 +47,7 @@ from catalog_builder.mesh import MeshOptions, Model
 from catalog_builder.model import model_from_built
 from catalog_builder.nesting import plan_cuts
 from catalog_builder.pdf import DocText, build_pdf, png_to_jpeg
-from catalog_builder.render import render_ortho_png, render_png
+from catalog_builder.render import LOW_MEMORY, render_ortho_png, render_png
 from catalog_builder.u3d import write_u3d
 from catalog_builder.verify import verify
 from catalog_builder.views import ORTHO_FRONT, ORTHO_LEFT, ORTHO_TOP, VIEWS, camera_frame
@@ -182,7 +182,7 @@ def build_one(
 
 
 # Raster density of the orthographic views: pixels per point at the chosen print scale.
-DRAWING_PX_PER_PT = 4.0
+DRAWING_PX_PER_PT = 2.0 if LOW_MEMORY else 4.0
 
 
 def technical_drawing(
