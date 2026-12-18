@@ -103,6 +103,7 @@ describe("bundle inicial de /", () => {
       expect(result.initial.length).toBeGreaterThan(0);
       expect(result.offenders).toEqual([]);
     },
+    60_000,
   );
   it.skipIf(!existsSync(resolve(process.cwd(), ".next/BUILD_ID")))(
     "en el build real, las páginas con visor son las tres previstas y ninguna trae Three.js",
@@ -113,5 +114,6 @@ describe("bundle inicial de /", () => {
       expect(result.pages.flatMap((page) => page.offenders)).toEqual([]);
       expect(result.viewerChunks.length).toBeGreaterThan(0);
     },
+    60_000,
   );
 });

@@ -357,6 +357,7 @@ def brand_manual():
 def user_manual():
     story = [
         *h1("Qué se puede hacer en Nexora"),
+        p("La plataforma está en <b>https://nexora-five-vert.vercel.app</b>. Si lleva rato sin visitas, la primera carga tarda cerca de un minuto."),
         p("Nexora permite escoger un producto, ajustar sus medidas y opciones, verlo en 3D y recibir una cotización "
           "con precio, plazo y plano técnico. Hay tres tipos de cuenta."),
         *table([["Cuenta", "Puede"],
@@ -479,7 +480,7 @@ def app_guide():
         p("El video de venta está hecho con Remotion en <b>docs/video/promo</b>: npm install y npm run render."),
         *h1("Alcance y limitaciones"),
         *table([["Tema", "Estado actual"],
-                ["Publicación en internet", "Preparada para planes gratuitos: Vercel (web), Render (API y generador), Neon (base de datos), Supabase (archivos) y Brevo (correo). Pasos en deploy/README.md. Los servicios gratuitos se duermen tras 15 minutos sin visitas."],
+                ["Publicación en internet", "Publicada en https://nexora-five-vert.vercel.app con planes gratuitos: Vercel (web), Render (API y generador), Neon (base de datos), Supabase (archivos) y Brevo (correo). Pasos en deploy/README.md. Los servicios gratuitos se duermen tras 15 minutos sin visitas."],
                 ["Precios y proveedores", "Son datos de referencia. La publicación carga en pesos los del informe de manufactura y costos; la instalación local arranca sin costos indirectos, margen ni impuestos."],
                 ["Plano DWG", "Se genera aparte, en un equipo Windows con AutoCAD."],
                 ["Autodesk Inventor", "La integración no está incluida; los modelos se generan con código."],

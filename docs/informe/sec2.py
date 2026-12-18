@@ -187,7 +187,7 @@ def sec6():
     s += [P(f"La primera ejecución real fue el 9 de diciembre de 2026 en Railway, con cuatro servicios de código y una base de datos con volumen de 500 MB {c('d', loc='guía de despliegue en Railway')}. "
             "La guía de despliegue documenta la configuración de cada servicio, las variables de entorno, la inicialización de datos y el restablecimiento de la contraseña del administrador mediante una transacción. "
             "El mismo conjunto de servicios se ejecuta en local con Docker Compose y MinIO como bucket, de modo que cualquier integrante puede revisar la plataforma completa con un solo comando.")]
-    s += [P("El 18 de diciembre se preparó una segunda publicación en planes gratuitos, descrita en <i>deploy/README.md</i>: la web en Vercel, la API con sus dos workers y el generador de modelos en Render, la base de datos en Neon, los archivos en Supabase Storage y el correo por Brevo. "
+    s += [P("El 18 de diciembre se publicó la plataforma en planes gratuitos, en <i>https://nexora-five-vert.vercel.app</i>, como describe <i>deploy/README.md</i>: la web en Vercel, la API con sus dos workers y el generador de modelos en Render, la base de datos en Neon, los archivos en Supabase Storage y el correo por Brevo. "
             "Al arrancar, la API carga en pesos los materiales, procesos, tarifas, margen e IVA del informe de manufactura y costos. Los 111 modelos del catálogo quedaron subidos al almacenamiento. "
             "Los servicios gratuitos se apagan tras 15 minutos sin visitas, por lo que la primera respuesta tarda alrededor de un minuto.")]
     s += H("7.5.4 Correo electrónico", 2)

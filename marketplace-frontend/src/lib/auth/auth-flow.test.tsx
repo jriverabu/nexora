@@ -174,7 +174,12 @@ describe("register", () => {
     await user.type(screen.getByLabelText("Confirmar contraseña"), "a-long-password-1");
     await user.click(screen.getByRole("button", { name: "Registrarse" }));
     await waitFor(() => expect(nav.push).toHaveBeenCalledWith("/login?registered=1"));
-    expect(body).toEqual({ name: "Ada", email: "ada@example.com", password: "a-long-password-1" });
+    expect(body).toEqual({
+      name: "Ada",
+      email: "ada@example.com",
+      password: "a-long-password-1",
+      account_type: "CUSTOMER",
+    });
   });
   it("renders the server error and correlation id", async () => {
     server.use(...authHandlers(createState()));

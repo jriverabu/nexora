@@ -16,6 +16,8 @@ export const THREE_MARKERS = ["WebGLRenderer", "GLTFLoader", "OrbitControls"];
 /** A string of the viewer component shell (not of Three.js): a page chunk with it imports the viewer. */
 export const VIEWER_SHELL_MARKER = "Visor 3D enfocado";
 
+const toSlash = (path) => path.replace(/\\/g, "/");
+
 function chunkPaths(source) {
   return [...source.matchAll(/\/_next\/(static\/[^"'\\\s)]+?\.js)/g)].map((match) => match[1]);
 }
@@ -95,7 +97,7 @@ export function analyzeBundle(distDir) {
         .filter((file) => file.endsWith(MANIFEST_NAME))
         .map((manifestPath) => {
           // Route groups such as "(protected)" are not part of the URL.
-          const route = `/${relative(appDir, manifestPath).slice(0, -MANIFEST_NAME.length - 1)}`
+          const route = `/${toSlash(relative(appDir, manifestPath)).slice(0, -MANIFEST_NAME.length - 1)}`
             .replace(/\([^/]+\)\/?/g, "")
             .replace(/(.)\/$/, "$1");
           const chunks = pageChunks(distDir, manifestPath).filter((f) =>
@@ -120,7 +122,7 @@ export function analyzeBundle(distDir) {
         .filter((file) => file.endsWith(".js"))
         .filter((file) => readFileSync(file, "utf8").includes("GLTFLoader"))
         .map((file) => ({
-          file: file.slice(distDir.length + 1),
+          file: toSlash(relative(distDir, file)),
           bytes: statSync(file).size,
           gzip: gzipSync(readFileSync(file)).length,
         }))

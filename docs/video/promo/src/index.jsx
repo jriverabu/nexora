@@ -11,6 +11,6 @@ registerRoot(() => (
     height={1080}
     durationInFrames={DURATION}
     // Pass --props='{"url":"..."}' once the public address exists.
-    defaultProps={{ url: "" }}
+    defaultProps={{ url: "nexora-five-vert.vercel.app" }}
   />
 ));

@@ -1,5 +1,7 @@
 # Publicar Nexora gratis y sin tarjeta
 
+Publicada en https://nexora-five-vert.vercel.app (API: `nexora-api-ne9y.onrender.com`).
+
 | Pieza | Servicio |
 |---|---|
 | Web | Vercel (Hobby) |
