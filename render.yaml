@@ -76,6 +76,7 @@ services:
     plan: free
     dockerfilePath: ./deploy/ondemand.Dockerfile
     dockerContext: ./marketplace-cad-worker/tools
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: "10000"
