@@ -1,0 +1,13 @@
+{
+ "_nota": "Cambien aquí los valores y corran: python docs/industrial/costos.py. En tiempos_medidos pongan los minutos cronometrados, por ejemplo {\"Caja de música\": {\"Corte láser\": 12}}.",
+ "salario_minimo": 1750905,
+ "auxilio_transporte": 249095,
+ "factor_prestacional": 1.52,
+ "horas_mes": 182,
+ "indirectos": 0.1,
+ "margen": 0.3,
+ "iva": 0.19,
+ "desperdicio": 0.15,
+ "confirmado_por": "",
+ "tiempos_medidos": {}
+}

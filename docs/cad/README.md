@@ -6,6 +6,7 @@ Una configuración de cada familia, en `paquetes/<familia>/`:
 |---|---|
 | `.step` | Modelo 3D editable (Inventor, Fusion, FreeCAD) |
 | `-planos.pdf` | Vistas con cotas, lista de piezas, despiece, despiece explosionado, ficha mecatrónica, plan de corte si aplica y modelo 3D |
+| `-taladros.pdf` | Cada pieza con taladros o radios: posición y diámetro de cada taladro y lista de radios |
 | `-vista3d.glb` | Modelo para visores web |
 | `-lista-de-piezas.csv` | Piezas y cantidades |
 
@@ -13,8 +14,10 @@ La parametrización editable es el código de `marketplace-cad-worker/tools/`. L
 cualquier otra configuración.
 
 El rótulo sigue ISO 7200 en lo esencial y declara primer diedro (ISO 5456-2), escalas de ISO 5455, material y
-tolerancia general ISO 2768. La casilla «Revisó» queda en blanco: la firma quien los revise antes de fabricar. No se
-acotan taladros ni radios uno a uno (el STEP tiene la geometría exacta) ni se hizo una verificación formal de norma.
+tolerancia general ISO 2768. La casilla «Revisó» queda en blanco: la firma quien los revise antes de fabricar. Los
+taladros y radios van en el PDF aparte (se regenera con `extraer_taladros.py`, dentro del contenedor, y
+`planos_taladros.py`). El modelo del escritorio no tiene taladros dibujados. No se hizo una verificación formal de norma.
+La hoja de revisión está en `docs/industrial/Nexora_Hojas_de_Confirmacion.pdf`.
 
 Para regenerar los paquetes, desde la raíz del repositorio y con el catálogo ya construido (PowerShell, proyecto de
 Compose `nexora`):

@@ -18,9 +18,11 @@ DATA = json.loads((HERE / "proveedores.json").read_text(encoding="utf-8"))
 MEASURES = json.loads((HERE.parent / "cad/paquetes/medidas.json").read_text(encoding="utf-8"))
 PRICES = DATA["materiales"]
 
-SMMLV, TRANSPORT_AID, BENEFITS = 1_750_905, 249_095, 1.52
-HOUR = (SMMLV + TRANSPORT_AID) * BENEFITS / 24 / 8
-OVERHEAD, MARGIN, TAX, WASTE = 0.10, 0.30, 0.19, 0.15
+ASSUMED = json.loads((HERE / "supuestos.json").read_text(encoding="utf-8"))
+SMMLV, TRANSPORT_AID, BENEFITS = ASSUMED["salario_minimo"], ASSUMED["auxilio_transporte"], ASSUMED["factor_prestacional"]
+HOUR = (SMMLV + TRANSPORT_AID) * BENEFITS / ASSUMED["horas_mes"]
+OVERHEAD, MARGIN, TAX, WASTE = (ASSUMED[k] for k in ("indirectos", "margen", "iva", "desperdicio"))
+MEASURED = ASSUMED["tiempos_medidos"]
 
 
 def money(value):
@@ -134,6 +136,17 @@ def drone():
     return "Chasis de dron True X 5 pulgadas", materials, times
 
 
+def timed(name, times):
+    """Replaces calculated minutes with the ones measured in the workshop."""
+    return [(n, MEASURED[name][n], "cronometrado") if n in MEASURED.get(name, {}) else (n, m, why) for n, m, why in times]
+
+
+def price(materials, times, margin=MARGIN, waste_factor=1.0, time_factor=1.0):
+    material = sum(x["cantidad"] * x["precio"] for x in materials) * waste_factor
+    labor = sum(t[1] for t in times) / 60 * HOUR * time_factor
+    return (material + labor) * (1 + OVERHEAD) * (1 + margin) * (1 + TAX)
+
+
 def costed(materials, times):
     material = sum(x["cantidad"] * x["precio"] for x in materials)
     labor = sum(t[1] for t in times) / 60 * HOUR
@@ -144,9 +157,17 @@ def costed(materials, times):
             ("Margen", margin), ("IVA", tax)]
 
 
+def calculate():
+    out = []
+    for key, function in (("cajas_musicales", music), ("muebles_interior", desk), ("muebles_exterior", outdoor),
+                          ("drones", drone)):
+        name, materials, times = function()
+        out.append((name, materials, timed(name, times), MEASURES[key]["clave"]))
+    return out
+
+
 def story():
-    results = [(*f(), MEASURES[k]["clave"]) for k, f in
-               (("cajas_musicales", music), ("muebles_interior", desk), ("muebles_exterior", outdoor), ("drones", drone))]
+    results = calculate()
     out = [*h1("Resumen"), p("Costo y precio de venta de la configuración de cada familia que está en el paquete CAD/CAM. "
                              f"Precios consultados el {DATA['consulta']}, en pesos colombianos, sin transporte.")]
     summary = [["Producto", "Materia prima", "Tiempo", "Precio de venta con IVA"]]
@@ -157,10 +178,21 @@ def story():
     out += table(summary, [68, 34, 24, 44])
     out += h2("Supuestos")
     out += table([["Supuesto", "Valor"],
-                  ["Hora de operario", f"{money(HOUR)}: (salario mínimo 2026 + auxilio de transporte) x {BENEFITS} / 24 días / 8 h"],
+                  ["Hora de operario", f"{money(HOUR)}: (salario mínimo 2026 + auxilio de transporte) x {BENEFITS} / {ASSUMED['horas_mes']} h (semana de 42 h, Ley 2101 de 2021)"],
                   ["Indirectos, margen, IVA", f"{OVERHEAD:.0%}, {MARGIN:.0%}, {TAX:.0%}"],
                   ["Desperdicio de material", f"{WASTE:.0%}"],
-                  ["Tiempos", "Calculados con las tasas de cada hoja; no se han cronometrado en un taller"]], [45, 125])
+                  ["Tiempos", "Calculados con las tasas de cada hoja; los cronometrados se marcan como tales"],
+                  ["Confirmado por", ASSUMED["confirmado_por"] or "Pendiente"]], [45, 125])
+    out += h2("De dónde salen")
+    out += table([["Valor", "Respaldo"],
+                  ["Salario mínimo y auxilio", "<link href=\"https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_0159_2026.htm\" color=\"#2b2fd9\">Decreto 0159 de 2026</link> (fijación transitoria: revisar que siga vigente)"],
+                  ["Factor prestacional 1,52", "Prestaciones, seguridad social y parafiscales suman cerca de 51,9 % (<link href=\"https://www.gerencie.com/porcentajes-prestaciones-sociales.html\" color=\"#2b2fd9\">Gerencie</link>). Con la exoneración del art. 114-1 del Estatuto Tributario sería cerca de 1,38"],
+                  ["IVA 19 %", "Tarifa general"],
+                  ["Margen, indirectos, desperdicio", "Decisión del negocio; no hay fuente. Ver sensibilidad"]], [50, 120])
+    out += h2("Sensibilidad del precio de venta")
+    out += table([["Producto", "Margen 20 %", "Margen 40 %", "Tiempos +50 %", "Material +10 %"]] + [
+        [n, money(price(m, t, margin=0.2)), money(price(m, t, margin=0.4)), money(price(m, t, time_factor=1.5)),
+         money(price(m, t, waste_factor=1.1))] for n, m, t, _ in results], [58, 28, 28, 28, 28])
     for name, materials, times, key in results:
         out += [*h1(name), p(f"Configuración: {key}", SMALL), *h2("Matriz de materia prima")]
         out += table([["Material y proveedor", "Cantidad", "Precio unitario", "Costo", "De dónde sale la cantidad"]] + [
@@ -187,3 +219,40 @@ def story():
 
 build("industrial/Nexora_Informe_de_Manufactura_y_Costos.pdf", "Manufactura y costos",
       "Materia prima, tiempos de proceso y precio de venta", story())
+
+
+def forms():
+    """Blank sheets for the people who have to confirm, time and review."""
+    labels = {"salario_minimo": "Salario mínimo", "auxilio_transporte": "Auxilio de transporte",
+              "factor_prestacional": "Factor prestacional", "horas_mes": "Horas al mes", "indirectos": "Costos indirectos",
+              "margen": "Margen", "iva": "IVA", "desperdicio": "Desperdicio"}
+    out = [*h1("Confirmación de supuestos"),
+           p("Escriban el valor confirmado, pásenlo a docs/industrial/supuestos.json y vuelvan a generar el informe.")]
+    out += table([["Supuesto", "Usado", "Confirmado"]] +
+                 [[v, str(ASSUMED[k]).replace(".", ","), ""] for k, v in labels.items()], [80, 45, 45])
+    out += h2("Precios por confirmar")
+    out += table([["Producto", "Usado", "Precio visto", "Fecha"]] +
+                 [[f"{r['proveedor']}. {r['producto']}", money(r["precio"]), "", ""]
+                  for r in PRICES.values() if not r["verificado"] and r.get("usado", True)], [95, 25, 28, 22])
+    out += [p("Nombre y firma: ______________________________   Fecha: ______________")]
+    out += [*h1("Hoja de cronometraje"),
+            p("Tres repeticiones por proceso, en minutos. El promedio va en tiempos_medidos de supuestos.json.")]
+    for name, _, times, _ in calculate():
+        out += h2(name)
+        out += table([["Proceso", "Calculado", "Toma 1", "Toma 2", "Toma 3"]] +
+                     [[n, f"{m:.0f}", "", "", ""] for n, m, _ in times], [74, 24, 24, 24, 24])
+    out += [*h1("Revisión de planos"),
+            p("Para quien revisa antes de fabricar. Planos generales y de taladros en docs/cad/paquetes.")]
+    out += table([["Qué revisar", "Cumple", "Observación"]] + [[x, "", ""] for x in (
+        "Rótulo completo: nombre, escala, unidades, material, tolerancia",
+        "Símbolo de primer diedro y vistas coherentes", "Cotas generales iguales a las del modelo STEP",
+        "Cada pieza tiene su vista acotada", "Diámetros y posiciones de los taladros",
+        "Ajustes y tolerancias de las piezas que encajan", "Lista de piezas igual al despiece",
+        "Material y acabado fabricables")], [95, 20, 55])
+    for data in MEASURES.values():
+        out += [p(f"{data['clave']}. Revisó ______________________  Firma ______________  Fecha ________")]
+    return out
+
+
+build("industrial/Nexora_Hojas_de_Confirmacion.pdf", "Hojas de confirmación",
+      "Supuestos, cronometraje y revisión de planos", forms())
