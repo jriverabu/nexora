@@ -322,7 +322,7 @@ describe("request body limit and timeout", () => {
         return new Response("{}");
       });
       const response = await proxyToBackend(new Request("http://app.test/api/v1/x"));
-      await vi.advanceTimersByTimeAsync(120_000);
+      await vi.advanceTimersByTimeAsync(200_000);
       expect(response.status).toBe(200);
       expect(signal?.aborted).toBe(false);
       fetchMock.mockImplementationOnce(
@@ -334,7 +334,7 @@ describe("request body limit and timeout", () => {
           }),
       );
       const pending = proxyToBackend(new Request("http://app.test/api/v1/x"));
-      await vi.advanceTimersByTimeAsync(31_000);
+      await vi.advanceTimersByTimeAsync(101_000);
       expect((await pending).status).toBe(504);
     } finally {
       vi.useRealTimers();
