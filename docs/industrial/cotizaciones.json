@@ -1,0 +1,818 @@
+[
+ [
+  "Caja de música",
+  {
+   "diseno": "mandala",
+   "tamano": "grande"
+  },
+  {
+   "quotation_id": "e11d9226-1ccf-497b-b7d2-0bfc67299daa",
+   "product_name": "Caja musical",
+   "configuration": {
+    "diseno": "mandala",
+    "tamano": "grande"
+   },
+   "currency": "USD",
+   "materials": [
+    {
+     "material_code": "FASTENERS",
+     "material_name": "Fasteners (PLACEHOLDER)",
+     "unit": "unit",
+     "required_quantity": "6",
+     "unit_price": "0.10",
+     "subtotal": "0.60",
+     "supplier_name": null,
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": null
+    },
+    {
+     "material_code": "FINE_WOOD",
+     "material_name": "Madera fina para caja (PLACEHOLDER)",
+     "unit": "kg",
+     "required_quantity": "2.2",
+     "unit_price": "9.00",
+     "subtotal": "19.80",
+     "supplier_name": null,
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": null
+    },
+    {
+     "material_code": "MUSIC_MECHANISM",
+     "material_name": "Mecanismo musical",
+     "unit": "unit",
+     "required_quantity": "1",
+     "unit_price": "23.13",
+     "subtotal": "23.13",
+     "supplier_name": "Mercado Libre",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://listado.mercadolibre.com.co/mecanismo-para-caja-musical"
+    },
+    {
+     "material_code": "VARNISH",
+     "material_name": "Barniz",
+     "unit": "l",
+     "required_quantity": "0.09",
+     "unit_price": "6.10",
+     "subtotal": "0.55",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/21817/barniz-transparente-1-galon-sintetico/21817/"
+    }
+   ],
+   "materials_total": "44.07",
+   "time_sheet": [
+    {
+     "operation": "Corte y fresado (grande)",
+     "stage": "FABRICATION",
+     "duration_days": "1.5",
+     "start_day": "0",
+     "end_day": "1.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Grabado láser (diseño detallado)",
+     "stage": "FABRICATION",
+     "duration_days": "2",
+     "start_day": "1.5",
+     "end_day": "3.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Lacado",
+     "stage": "FABRICATION",
+     "duration_days": "1",
+     "start_day": "3.5",
+     "end_day": "4.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Afinación del mecanismo",
+     "stage": "FABRICATION",
+     "duration_days": "1",
+     "start_day": "0",
+     "end_day": "1",
+     "on_critical_path": false
+    },
+    {
+     "operation": "Montaje del mecanismo",
+     "stage": "ASSEMBLY",
+     "duration_days": "1",
+     "start_day": "4.5",
+     "end_day": "5.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Empaque",
+     "stage": "PACKAGING",
+     "duration_days": "1",
+     "start_day": "5.5",
+     "end_day": "6.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Transporte",
+     "stage": "TRANSPORTATION",
+     "duration_days": "3",
+     "start_day": "6.5",
+     "end_day": "9.5",
+     "on_critical_path": true
+    }
+   ],
+   "total_days": "9.5",
+   "delivery_date": "2026-12-31",
+   "price_breakdown": [
+    {
+     "label": "Materials",
+     "amount": "44.07"
+    },
+    {
+     "label": "Manufacturing",
+     "amount": "201.38"
+    },
+    {
+     "label": "Assembly",
+     "amount": "36.61"
+    },
+    {
+     "label": "Packaging",
+     "amount": "36.61"
+    },
+    {
+     "label": "Transport",
+     "amount": "15.00"
+    },
+    {
+     "label": "Overhead",
+     "amount": "33.37"
+    },
+    {
+     "label": "Margin",
+     "amount": "100.11"
+    },
+    {
+     "label": "Tax",
+     "amount": "88.76"
+    }
+   ],
+   "total_price": {
+    "amount": "555.92",
+    "currency": "USD"
+   }
+  }
+ ],
+ [
+  "Mueble de estudio para corredor",
+  {
+   "largo": "140",
+   "ancho": "60",
+   "pasillo": "150",
+   "tipo": "abatible",
+   "cajon": "con",
+   "acabado": "nogal",
+   "accesorios": "luzusb"
+  },
+  {
+   "quotation_id": "dfe3c6cc-7e5b-46ef-aca4-abdeeccd5487",
+   "product_name": "Escritorio de estudio con silla",
+   "configuration": {
+    "tipo": "abatible",
+    "ancho": "60",
+    "cajon": "con",
+    "largo": "140",
+    "acabado": "nogal",
+    "pasillo": "150",
+    "accesorios": "luzusb"
+   },
+   "currency": "USD",
+   "materials": [
+    {
+     "material_code": "DRAWER_HANDLE",
+     "material_name": "Tirador de cajón",
+     "unit": "unit",
+     "required_quantity": "1",
+     "unit_price": "0.40",
+     "subtotal": "0.40",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/168038/manija-acero-inoxidable-96mm-propack-25-und/268446/"
+    },
+    {
+     "material_code": "DRAWER_RUNNER",
+     "material_name": "Par de correderas",
+     "unit": "unit",
+     "required_quantity": "1",
+     "unit_price": "4.60",
+     "subtotal": "4.60",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/875919/corredera-extension-total45mmx450mm-fixser/875922/"
+    },
+    {
+     "material_code": "FASTENERS",
+     "material_name": "Fasteners (PLACEHOLDER)",
+     "unit": "unit",
+     "required_quantity": "52",
+     "unit_price": "0.10",
+     "subtotal": "5.20",
+     "supplier_name": null,
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": null
+    },
+    {
+     "material_code": "GAS_DAMPER",
+     "material_name": "Amortiguador de gas",
+     "unit": "unit",
+     "required_quantity": "2",
+     "unit_price": "1.30",
+     "subtotal": "2.60",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://homecenter.com.co/homecenter-co/product/875914/piston-neumatico-100n/875914"
+    },
+    {
+     "material_code": "HINGE_INDUSTRIAL",
+     "material_name": "Bisagra industrial",
+     "unit": "unit",
+     "required_quantity": "2",
+     "unit_price": "3.15",
+     "subtotal": "6.30",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/k/bisagra-acero-inoxidable"
+    },
+    {
+     "material_code": "LED_STRIP",
+     "material_name": "Tira LED de baja potencia",
+     "unit": "m",
+     "required_quantity": "1.28",
+     "unit_price": "4.04",
+     "subtotal": "5.17",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/902920/tira-led-cob-12v-5m-luz-calida-dairu/902920/"
+    },
+    {
+     "material_code": "SOLID_WOOD",
+     "material_name": "Madera maciza (PLACEHOLDER)",
+     "unit": "m",
+     "required_quantity": "5.26",
+     "unit_price": "6.00",
+     "subtotal": "31.56",
+     "supplier_name": null,
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": null
+    },
+    {
+     "material_code": "STEEL_TUBE",
+     "material_name": "Tubo de acero",
+     "unit": "m",
+     "required_quantity": "1.4",
+     "unit_price": "3.13",
+     "subtotal": "4.38",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/270003/tubo-cuadrado-40-x-40-x-15mm-c16-x-6m/270003/"
+    },
+    {
+     "material_code": "USB_C_MODULE",
+     "material_name": "Módulo de carga USB-C",
+     "unit": "unit",
+     "required_quantity": "1",
+     "unit_price": "27.97",
+     "subtotal": "27.97",
+     "supplier_name": "Mercado Libre",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://articulo.mercadolibre.com.co/MCO-1593469773-multitoma-escritorio-empotrar-puerto-usb-a-y-c-carga-rapida-_JM"
+    },
+    {
+     "material_code": "VARNISH",
+     "material_name": "Barniz",
+     "unit": "l",
+     "required_quantity": "0.28",
+     "unit_price": "6.10",
+     "subtotal": "1.71",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/21817/barniz-transparente-1-galon-sintetico/21817/"
+    },
+    {
+     "material_code": "WALNUT_VENEER",
+     "material_name": "Chapa de nogal",
+     "unit": "m2",
+     "required_quantity": "0.84",
+     "unit_price": "4.28",
+     "subtotal": "3.59",
+     "supplier_name": "Monomerados",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://monomerados.com/tienda/chapillas/imporplex-chapillas/chapilla-nogal-mallado/"
+    },
+    {
+     "material_code": "WOOD_BOARD",
+     "material_name": "Tablero de madera",
+     "unit": "m2",
+     "required_quantity": "2.608",
+     "unit_price": "4.86",
+     "subtotal": "12.66",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/876617/mdf-standard-15mm-244x122-metros/876617/"
+    }
+   ],
+   "materials_total": "106.15",
+   "time_sheet": [
+    {
+     "operation": "Fabricación del panel de pared y los brazos",
+     "stage": "FABRICATION",
+     "duration_days": "1",
+     "start_day": "0",
+     "end_day": "1",
+     "on_critical_path": false
+    },
+    {
+     "operation": "Corte de tablero y largueros",
+     "stage": "FABRICATION",
+     "duration_days": "1",
+     "start_day": "0",
+     "end_day": "1",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Acabado de la superficie",
+     "stage": "FABRICATION",
+     "duration_days": "1",
+     "start_day": "1",
+     "end_day": "2",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Fabricación de la cajonera",
+     "stage": "FABRICATION",
+     "duration_days": "1.5",
+     "start_day": "0",
+     "end_day": "1.5",
+     "on_critical_path": false
+    },
+    {
+     "operation": "Ensamble del escritorio y la silla",
+     "stage": "ASSEMBLY",
+     "duration_days": "1",
+     "start_day": "2",
+     "end_day": "3",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Instalación del cajón y el tirador",
+     "stage": "ASSEMBLY",
+     "duration_days": "0.5",
+     "start_day": "3",
+     "end_day": "3.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Instalación de bisagras y amortiguadores",
+     "stage": "ASSEMBLY",
+     "duration_days": "0.5",
+     "start_day": "3.5",
+     "end_day": "4",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Instalación de luz LED y carga USB-C",
+     "stage": "ASSEMBLY",
+     "duration_days": "0.5",
+     "start_day": "4",
+     "end_day": "4.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Empaque",
+     "stage": "PACKAGING",
+     "duration_days": "1",
+     "start_day": "4.5",
+     "end_day": "5.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Transporte",
+     "stage": "TRANSPORTATION",
+     "duration_days": "3",
+     "start_day": "5.5",
+     "end_day": "8.5",
+     "on_critical_path": true
+    }
+   ],
+   "total_days": "8.5",
+   "delivery_date": "2026-12-30",
+   "price_breakdown": [
+    {
+     "label": "Materials",
+     "amount": "106.15"
+    },
+    {
+     "label": "Manufacturing",
+     "amount": "164.77"
+    },
+    {
+     "label": "Assembly",
+     "amount": "91.54"
+    },
+    {
+     "label": "Packaging",
+     "amount": "36.61"
+    },
+    {
+     "label": "Transport",
+     "amount": "15.00"
+    },
+    {
+     "label": "Overhead",
+     "amount": "41.41"
+    },
+    {
+     "label": "Margin",
+     "amount": "124.22"
+    },
+    {
+     "label": "Tax",
+     "amount": "110.14"
+    }
+   ],
+   "total_price": {
+    "amount": "689.84",
+    "currency": "USD"
+   }
+  }
+ ],
+ [
+  "Mesa de estudio exterior",
+  {
+   "forma": "rectangular",
+   "capacidad": "6",
+   "sombrilla": "abierta",
+   "acabado": "madera"
+  },
+  {
+   "quotation_id": "47e489c8-7d07-4358-99ba-280f29a4c640",
+   "product_name": "Mesa con bancas y sombrilla",
+   "configuration": {
+    "ancho": "120",
+    "forma": "rectangular",
+    "largo": "200",
+    "acabado": "madera",
+    "capacidad": "6",
+    "sombrilla": "abierta"
+   },
+   "currency": "USD",
+   "materials": [
+    {
+     "material_code": "ANCHOR",
+     "material_name": "Anclaje al suelo",
+     "unit": "unit",
+     "required_quantity": "5",
+     "unit_price": "0.79",
+     "subtotal": "3.94",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/category/cat1310008/pernos-y-tacos-de-anclaje/"
+    },
+    {
+     "material_code": "CANOPY_FABRIC",
+     "material_name": "Tela de sombrilla",
+     "unit": "m2",
+     "required_quantity": "4",
+     "unit_price": "5.76",
+     "subtotal": "23.05",
+     "supplier_name": "Mercado Libre",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://comprosas.mercadoshops.com.co/MCO-628008704-tela-por-metros-lona-toldo-carpas-kioscos-impermeable-100-_JM"
+    },
+    {
+     "material_code": "FASTENERS",
+     "material_name": "Fasteners (PLACEHOLDER)",
+     "unit": "unit",
+     "required_quantity": "88",
+     "unit_price": "0.10",
+     "subtotal": "8.80",
+     "supplier_name": null,
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": null
+    },
+    {
+     "material_code": "TREATED_TIMBER",
+     "material_name": "Madera tratada",
+     "unit": "m",
+     "required_quantity": "21",
+     "unit_price": "2.50",
+     "subtotal": "52.41",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/93239/pino-inmunizado-25x85cmx3m-inmunizar/93239/"
+    },
+    {
+     "material_code": "UMBRELLA_POLE",
+     "material_name": "Mástil de sombrilla",
+     "unit": "unit",
+     "required_quantity": "1",
+     "unit_price": "78.02",
+     "subtotal": "78.02",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/3112174/sombrilla-de-mercado-seasonal-trends-274-m-roja/3112174/"
+    },
+    {
+     "material_code": "UMBRELLA_RIB",
+     "material_name": "Varilla de sombrilla (PLACEHOLDER)",
+     "unit": "unit",
+     "required_quantity": "8",
+     "unit_price": "2.00",
+     "subtotal": "16.00",
+     "supplier_name": null,
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": null
+    },
+    {
+     "material_code": "VARNISH",
+     "material_name": "Barniz",
+     "unit": "l",
+     "required_quantity": "1.5",
+     "unit_price": "6.10",
+     "subtotal": "9.15",
+     "supplier_name": "Homecenter",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/21817/barniz-transparente-1-galon-sintetico/21817/"
+    }
+   ],
+   "materials_total": "191.37",
+   "time_sheet": [
+    {
+     "operation": "Corte de vigas y tableros",
+     "stage": "FABRICATION",
+     "duration_days": "2",
+     "start_day": "0",
+     "end_day": "2",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Tratamiento para intemperie",
+     "stage": "FABRICATION",
+     "duration_days": "2",
+     "start_day": "2",
+     "end_day": "4",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Fabricación de la sombrilla",
+     "stage": "FABRICATION",
+     "duration_days": "2",
+     "start_day": "0",
+     "end_day": "2",
+     "on_critical_path": false
+    },
+    {
+     "operation": "Ensamble y anclaje",
+     "stage": "ASSEMBLY",
+     "duration_days": "2",
+     "start_day": "4",
+     "end_day": "6",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Empaque",
+     "stage": "PACKAGING",
+     "duration_days": "1",
+     "start_day": "6",
+     "end_day": "7",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Transporte",
+     "stage": "TRANSPORTATION",
+     "duration_days": "3",
+     "start_day": "7",
+     "end_day": "10",
+     "on_critical_path": true
+    }
+   ],
+   "total_days": "10",
+   "delivery_date": "2026-12-31",
+   "price_breakdown": [
+    {
+     "label": "Materials",
+     "amount": "191.37"
+    },
+    {
+     "label": "Manufacturing",
+     "amount": "219.69"
+    },
+    {
+     "label": "Assembly",
+     "amount": "73.23"
+    },
+    {
+     "label": "Packaging",
+     "amount": "36.61"
+    },
+    {
+     "label": "Transport",
+     "amount": "15.00"
+    },
+    {
+     "label": "Overhead",
+     "amount": "53.59"
+    },
+    {
+     "label": "Margin",
+     "amount": "160.77"
+    },
+    {
+     "label": "Tax",
+     "amount": "142.55"
+    }
+   ],
+   "total_price": {
+    "amount": "892.81",
+    "currency": "USD"
+   }
+  }
+ ],
+ [
+  "Chasis de dron",
+  {
+   "configuracion": "hexa",
+   "helice": "4",
+   "brazos": "plegables",
+   "bahia": "con"
+  },
+  {
+   "quotation_id": "b16a9691-bb90-4458-85d7-aec7a7d3971d",
+   "product_name": "Chasis dron de competición",
+   "configuration": {
+    "bahia": "con",
+    "brazos": "plegables",
+    "helice": "4",
+    "configuracion": "hexa"
+   },
+   "currency": "USD",
+   "materials": [
+    {
+     "material_code": "ARM_PIVOT",
+     "material_name": "Pivote de brazo con seguro (PLACEHOLDER)",
+     "unit": "unit",
+     "required_quantity": "6",
+     "unit_price": "1.20",
+     "subtotal": "7.20",
+     "supplier_name": null,
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": null
+    },
+    {
+     "material_code": "DRONE_HARDWARE",
+     "material_name": "Tornillería de chasis",
+     "unit": "unit",
+     "required_quantity": "68",
+     "unit_price": "0.05",
+     "subtotal": "3.66",
+     "supplier_name": "Didácticas Electrónicas",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.didacticaselectronicas.com/shop/kit-m3-230pc-kit-de-tornillos-y-tuercas-m3-de-acero-inoxidable-230-piezas-48147"
+    },
+    {
+     "material_code": "FRAME_PLATE",
+     "material_name": "Placa para chasis",
+     "unit": "m2",
+     "required_quantity": "0.09",
+     "unit_price": "828.65",
+     "subtotal": "74.58",
+     "supplier_name": "JJ Hobbies",
+     "supplier_phone": null,
+     "supplier_address": null,
+     "supplier_url": "https://www.jj-hobbies.com/producto/lamina-fibra-de-carbono-3x200x300mm/"
+    }
+   ],
+   "materials_total": "85.44",
+   "time_sheet": [
+    {
+     "operation": "Corte CNC de placas (competición)",
+     "stage": "FABRICATION",
+     "duration_days": "1",
+     "start_day": "0",
+     "end_day": "1",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Corte y fijación de los seis brazos del hexacóptero",
+     "stage": "FABRICATION",
+     "duration_days": "1",
+     "start_day": "1",
+     "end_day": "2",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Montaje de pivotes de brazos plegables",
+     "stage": "ASSEMBLY",
+     "duration_days": "0.5",
+     "start_day": "2",
+     "end_day": "2.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Fabricación de la bahía de carga útil",
+     "stage": "FABRICATION",
+     "duration_days": "0.5",
+     "start_day": "1",
+     "end_day": "1.5",
+     "on_critical_path": false
+    },
+    {
+     "operation": "Ensamble del chasis de competición",
+     "stage": "ASSEMBLY",
+     "duration_days": "1",
+     "start_day": "2.5",
+     "end_day": "3.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Empaque",
+     "stage": "PACKAGING",
+     "duration_days": "1",
+     "start_day": "3.5",
+     "end_day": "4.5",
+     "on_critical_path": true
+    },
+    {
+     "operation": "Transporte",
+     "stage": "TRANSPORTATION",
+     "duration_days": "3",
+     "start_day": "4.5",
+     "end_day": "7.5",
+     "on_critical_path": true
+    }
+   ],
+   "total_days": "7.5",
+   "delivery_date": "2026-12-29",
+   "price_breakdown": [
+    {
+     "label": "Materials",
+     "amount": "85.44"
+    },
+    {
+     "label": "Manufacturing",
+     "amount": "91.54"
+    },
+    {
+     "label": "Assembly",
+     "amount": "54.92"
+    },
+    {
+     "label": "Packaging",
+     "amount": "36.61"
+    },
+    {
+     "label": "Transport",
+     "amount": "15.00"
+    },
+    {
+     "label": "Overhead",
+     "amount": "28.35"
+    },
+    {
+     "label": "Margin",
+     "amount": "85.05"
+    },
+    {
+     "label": "Tax",
+     "amount": "75.41"
+    }
+   ],
+   "total_price": {
+    "amount": "472.33",
+    "currency": "USD"
+   }
+  }
+ ]
+]
