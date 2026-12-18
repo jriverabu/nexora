@@ -61,6 +61,8 @@ CMD ["pytest"]
 
 # ---- Stage 4: production image (default target) ----------------------------------------------------
 FROM base AS runtime
+# Keeps a custom-size build under the 512 MB of a free instance (measured peaks: 440 to 465 MB).
+ENV VTK_DEFAULT_OPENGL_WINDOW=vtkEGLRenderWindow LP_NUM_THREADS=1 MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=65536 MALLOC_MMAP_THRESHOLD_=65536
 COPY catalog-builder/src src
 COPY catalog-builder/schemas schemas
 RUN uv sync --frozen --no-dev

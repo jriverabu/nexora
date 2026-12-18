@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import threading
 from collections.abc import Callable
 
 from fastapi import Depends, FastAPI, Header, HTTPException, status
@@ -98,6 +99,9 @@ def create_app(
 ) -> FastAPI:
     app = FastAPI(title="catalog on-demand service", docs_url=None, redoc_url=None, openapi_url=None)
 
+    # One build at a time: two at once do not fit in a small instance (512 MB).
+    build_lock = threading.Lock()
+
     def require_bearer(authorization: str | None = Header(default=None)) -> None:
         scheme, _, token = (authorization or "").partition(" ")
         if scheme.lower() != "bearer" or not token or not _constant_time_eq(token, config.api_key.reveal()):
@@ -160,24 +164,25 @@ def create_app(
             x, y, z = size
             return json.dumps({"dimensions_mm": {"x": x, "y": y, "z": z}}).encode()
 
-        try:
-            store = store_factory()
-            result = get_or_build(store, plan.bucket_key, produce_glb)
-            pdf_result = get_or_build(
-                store, plan.pdf_bucket_key, produce_pdf, PDF_CONTENT_TYPE, PDF_CACHE_CONTROL
-            )
-            # The size sidecar lets a cache hit report the size without rebuilding. A model cached before the
-            # sidecar existed has none: that one miss rebuilds once and stores it (self-healing).
-            dimensions_result = get_or_build(
-                store, plan.dimensions_bucket_key, produce_dimensions, JSON_CONTENT_TYPE, PDF_CACHE_CONTROL
-            )
-        except OnDemandError:
-            # A build failure surfaced from the lazy `produce` callback (bad source, etc.).
-            raise HTTPException(
-                status.HTTP_500_INTERNAL_SERVER_ERROR, detail="cannot build the model"
-            ) from None
-        except CacheError:
-            raise HTTPException(status.HTTP_502_BAD_GATEWAY, detail="model storage is unavailable") from None
+        with build_lock:
+            try:
+                store = store_factory()
+                result = get_or_build(store, plan.bucket_key, produce_glb)
+                pdf_result = get_or_build(
+                    store, plan.pdf_bucket_key, produce_pdf, PDF_CONTENT_TYPE, PDF_CACHE_CONTROL
+                )
+                # The size sidecar lets a cache hit report the size without rebuilding. A model cached before the
+                # sidecar existed has none: that one miss rebuilds once and stores it (self-healing).
+                dimensions_result = get_or_build(
+                    store, plan.dimensions_bucket_key, produce_dimensions, JSON_CONTENT_TYPE, PDF_CACHE_CONTROL
+                )
+            except OnDemandError:
+                # A build failure surfaced from the lazy `produce` callback (bad source, etc.).
+                raise HTTPException(
+                    status.HTTP_500_INTERNAL_SERVER_ERROR, detail="cannot build the model"
+                ) from None
+            except CacheError:
+                raise HTTPException(status.HTTP_502_BAD_GATEWAY, detail="model storage is unavailable") from None
 
         # On a cache hit nothing was built, so there are no part labels to report (the GLB already carries
         # the geometry the viewer renders); on a miss we return the labels from the model we just built.
