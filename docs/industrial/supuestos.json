@@ -4,10 +4,20 @@
  "auxilio_transporte": 249095,
  "factor_prestacional": 1.52,
  "horas_mes": 182,
- "indirectos": 0.1,
+ "indirectos": 0.15,
  "margen": 0.3,
  "iva": 0.19,
  "desperdicio": 0.15,
  "confirmado_por": "",
- "tiempos_medidos": {}
+ "tiempos_medidos": {},
+ "estimado_por": "Claude, 2026-12-18; pendiente de que Industrial lo confirme",
+ "justificacion": {
+  "factor_prestacional": "1,52: prestaciones, seguridad social y parafiscales (cerca de 51,9 %). Se toma sin exoneración, que es el caso más caro",
+  "horas_mes": "182 h: 42 h semanales x 52 semanas / 12 meses",
+  "indirectos": "15 %: energía, arriendo, herramienta y mantenimiento de un taller pequeño",
+  "margen": "30 %: cubre garantía y ventas de un producto hecho por pedido",
+  "desperdicio": "15 %: retales de tablero y madera cortados sin optimizador",
+  "iva": "19 %: tarifa general",
+  "tiempos": "Corte láser de MDF 3 mm a 0,6 m/min; sierra a 3 m/min; lijado y 2 manos 28 min/m2; 8 min por pieza armada; 4 min por herraje"
+ }
 }

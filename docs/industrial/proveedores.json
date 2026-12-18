@@ -173,8 +173,8 @@
   },
   "MUSIC_MECHANISM": {
    "proveedor": "Mercado Libre",
-   "producto": "Mecanismo de 18 notas (precio de referencia); otras publicaciones del buscador: $79.764 a $106.000",
-   "precio": 80000,
+   "producto": "Mecanismo de 18 notas: precio de lista visto en el buscador (con descuento $79.764; otra publicación $106.000)",
+   "precio": 84812,
    "por": 1,
    "verificado": false,
    "url": "https://listado.mercadolibre.com.co/mecanismo-para-caja-musical"

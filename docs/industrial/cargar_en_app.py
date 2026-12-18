@@ -17,10 +17,10 @@ TRM = DATA["trm_cop_por_usd"]
 CREDS = json.loads(Path(sys.argv[1]).read_text())
 API = sys.argv[2] if len(sys.argv) > 2 else "http://127.0.0.1:8200/api/v1"
 
-# Business assumptions, to be confirmed by the industrial engineering team.
-SMMLV, TRANSPORT_AID, BENEFITS, WORK_DAYS = 1_750_905, 249_095, 1.52, 24
-DAY_COP = (SMMLV + TRANSPORT_AID) * BENEFITS / WORK_DAYS
-MARGIN, OVERHEAD, TAX = 30, 10, 19
+A = json.loads((HERE / "supuestos.json").read_text(encoding="utf-8"))
+DAY_COP = (A["salario_minimo"] + A["auxilio_transporte"]) * A["factor_prestacional"] / A["horas_mes"] * 8
+MARGIN, OVERHEAD, TAX = (round(A[k] * 100, 2) for k in ("margen", "indirectos", "iva"))
+
 
 def call(path, data=None, token=None, method=None):
     headers = {"content-type": "application/json"}

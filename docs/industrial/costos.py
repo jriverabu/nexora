@@ -182,13 +182,16 @@ def story():
                   ["Indirectos, margen, IVA", f"{OVERHEAD:.0%}, {MARGIN:.0%}, {TAX:.0%}"],
                   ["Desperdicio de material", f"{WASTE:.0%}"],
                   ["Tiempos", "Calculados con las tasas de cada hoja; los cronometrados se marcan como tales"],
-                  ["Confirmado por", ASSUMED["confirmado_por"] or "Pendiente"]], [45, 125])
+                  ["Estado", ASSUMED["confirmado_por"] or "Estimado, pendiente de que Industrial lo confirme"]], [45, 125])
+    why = ASSUMED["justificacion"]
     out += h2("De dónde salen")
     out += table([["Valor", "Respaldo"],
                   ["Salario mínimo y auxilio", "<link href=\"https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_0159_2026.htm\" color=\"#2b2fd9\">Decreto 0159 de 2026</link> (fijación transitoria: revisar que siga vigente)"],
-                  ["Factor prestacional 1,52", "Prestaciones, seguridad social y parafiscales suman cerca de 51,9 % (<link href=\"https://www.gerencie.com/porcentajes-prestaciones-sociales.html\" color=\"#2b2fd9\">Gerencie</link>). Con la exoneración del art. 114-1 del Estatuto Tributario sería cerca de 1,38"],
-                  ["IVA 19 %", "Tarifa general"],
-                  ["Margen, indirectos, desperdicio", "Decisión del negocio; no hay fuente. Ver sensibilidad"]], [50, 120])
+                  ["Factor prestacional", why["factor_prestacional"] + ". <link href=\"https://www.gerencie.com/porcentajes-prestaciones-sociales.html\" color=\"#2b2fd9\">Porcentajes</link>. Con la exoneración del art. 114-1 del Estatuto Tributario sería cerca de 1,38"],
+                  ["Horas al mes", why["horas_mes"] + " (Ley 2101 de 2021)"], ["IVA", why["iva"]]] +
+                 [[label, why[key] + ". Estimación sin fuente"] for label, key in (
+                     ("Indirectos", "indirectos"), ("Margen", "margen"), ("Desperdicio", "desperdicio"),
+                     ("Tiempos de proceso", "tiempos"))], [45, 125])
     out += h2("Sensibilidad del precio de venta")
     out += table([["Producto", "Margen 20 %", "Margen 40 %", "Tiempos +50 %", "Material +10 %"]] + [
         [n, money(price(m, t, margin=0.2)), money(price(m, t, margin=0.4)), money(price(m, t, time_factor=1.5)),
