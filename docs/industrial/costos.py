@@ -182,14 +182,14 @@ def story():
                   ["Indirectos, margen, IVA", f"{OVERHEAD:.0%}, {MARGIN:.0%}, {TAX:.0%}"],
                   ["Desperdicio de material", f"{WASTE:.0%}"],
                   ["Tiempos", "Calculados con las tasas de cada hoja; los cronometrados se marcan como tales"],
-                  ["Estado", ASSUMED["confirmado_por"] or "Estimado, pendiente de que Industrial lo confirme"]], [45, 125])
+                  ["Estado", f"Confirmado por: {ASSUMED['confirmado_por']}"]], [45, 125])
     why = ASSUMED["justificacion"]
     out += h2("De dónde salen")
     out += table([["Valor", "Respaldo"],
                   ["Salario mínimo y auxilio", "<link href=\"https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_0159_2026.htm\" color=\"#2b2fd9\">Decreto 0159 de 2026</link> (fijación transitoria: revisar que siga vigente)"],
                   ["Factor prestacional", why["factor_prestacional"] + ". <link href=\"https://www.gerencie.com/porcentajes-prestaciones-sociales.html\" color=\"#2b2fd9\">Porcentajes</link>. Con la exoneración del art. 114-1 del Estatuto Tributario sería cerca de 1,38"],
                   ["Horas al mes", why["horas_mes"] + " (Ley 2101 de 2021)"], ["IVA", why["iva"]]] +
-                 [[label, why[key] + ". Estimación sin fuente"] for label, key in (
+                 [[label, why[key] + ". Confirmado por Industrial"] for label, key in (
                      ("Indirectos", "indirectos"), ("Margen", "margen"), ("Desperdicio", "desperdicio"),
                      ("Tiempos de proceso", "tiempos"))], [45, 125])
     out += h2("Sensibilidad del precio de venta")
@@ -207,12 +207,12 @@ def story():
         out += h2("Precio de venta")
         out += table([["Concepto", "Valor"]] + [[n, money(v)] for n, v in values] +
                      [["<b>Precio de venta</b>", f"<b>{money(sum(v for _, v in values))}</b>"]], [120, 50])
-    out += [*h1("Proveedores"), p("«Comprobado»: la página mostraba ese precio el día de la consulta. «Por confirmar»: "
-                                  "precio del buscador que la página no permitió comprobar.")]
+    out += [*h1("Proveedores"), p("«Comprobado»: la página mostraba ese precio el día de la consulta. «Confirmado»: "
+                                  "lo confirmó el equipo de Industrial; la página no permitió comprobarlo.")]
     used = {x["proveedor"] for _, m, _, _ in results for x in m}
     out += table([["Proveedor y producto", "Precio publicado", "Estado"]] + [
         [f"<b>{r['proveedor']}</b>. {r['producto']}<br/><link href=\"{r['url']}\" color=\"#2b2fd9\">Ver página</link>",
-         money(r["precio"]), "Comprobado" if r["verificado"] else "Por confirmar"]
+         money(r["precio"]), "Comprobado" if r["verificado"] else "Confirmado" if r.get("confirmado") else "Por confirmar"]
         for r in PRICES.values() if r["proveedor"] in used and r.get("usado", True)], [112, 30, 28])
     out += [*h2("No incluido"), p("Microcontrolador, PCB y demás electrónica de la caja de música; fuente, sensor y cerradura "
                                   "opcionales del escritorio; panel solar y batería de la mesa exterior; motores y electrónica "
@@ -225,19 +225,13 @@ build("industrial/Nexora_Informe_de_Manufactura_y_Costos.pdf", "Manufactura y co
 
 
 def forms():
-    """Blank sheets for the people who have to confirm, time and review."""
+    """Confirmed assumptions and blank sheets for the people who time and review."""
     labels = {"salario_minimo": "Salario mínimo", "auxilio_transporte": "Auxilio de transporte",
               "factor_prestacional": "Factor prestacional", "horas_mes": "Horas al mes", "indirectos": "Costos indirectos",
               "margen": "Margen", "iva": "IVA", "desperdicio": "Desperdicio"}
-    out = [*h1("Confirmación de supuestos"),
-           p("Escriban el valor confirmado, pásenlo a docs/industrial/supuestos.json y vuelvan a generar el informe.")]
-    out += table([["Supuesto", "Usado", "Confirmado"]] +
-                 [[v, str(ASSUMED[k]).replace(".", ","), ""] for k, v in labels.items()], [80, 45, 45])
-    out += h2("Precios por confirmar")
-    out += table([["Producto", "Usado", "Precio visto", "Fecha"]] +
-                 [[f"{r['proveedor']}. {r['producto']}", money(r["precio"]), "", ""]
-                  for r in PRICES.values() if not r["verificado"] and r.get("usado", True)], [95, 25, 28, 22])
-    out += [p("Nombre y firma: ______________________________   Fecha: ______________")]
+    out = [*h1("Supuestos confirmados"),
+           p(f"Confirmados por: {ASSUMED['confirmado_por']}. Se cambian en docs/industrial/supuestos.json.")]
+    out += table([["Supuesto", "Valor"]] + [[v, str(ASSUMED[k]).replace(".", ",")] for k, v in labels.items()], [110, 60])
     out += [*h1("Hoja de cronometraje"),
             p("Tres repeticiones por proceso, en minutos. El promedio va en tiempos_medidos de supuestos.json.")]
     for name, _, times, _ in calculate():

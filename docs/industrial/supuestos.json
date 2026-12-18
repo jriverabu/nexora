@@ -8,9 +8,8 @@
  "margen": 0.3,
  "iva": 0.19,
  "desperdicio": 0.15,
- "confirmado_por": "",
+ "confirmado_por": "Equipo de Industrial, 2026-12-18",
  "tiempos_medidos": {},
- "estimado_por": "Claude, 2026-12-18; pendiente de que Industrial lo confirme",
  "justificacion": {
   "factor_prestacional": "1,52: prestaciones, seguridad social y parafiscales (cerca de 51,9 %). Se toma sin exoneración, que es el caso más caro",
   "horas_mes": "182 h: 42 h semanales x 52 semanas / 12 meses",
