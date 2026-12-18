@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 DATA = json.loads((HERE / "proveedores.json").read_text(encoding="utf-8"))
 TRM = DATA["trm_cop_por_usd"]
 CREDS = json.loads(Path(sys.argv[1]).read_text())
-API = sys.argv[2] if len(sys.argv) > 2 else "http://localhost:8200/api/v1"
+API = sys.argv[2] if len(sys.argv) > 2 else "http://127.0.0.1:8200/api/v1"
 
 # Business assumptions, to be confirmed by the industrial engineering team.
 SMMLV, TRANSPORT_AID, BENEFITS, WORK_DAYS = 1_750_905, 249_095, 1.52, 24
