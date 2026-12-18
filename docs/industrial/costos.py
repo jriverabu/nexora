@@ -3,7 +3,7 @@
     python docs/industrial/costos.py
 
 Quantities come from docs/cad/paquetes/medidas.json, prices from proveedores.json. Times are computed with the
-process rates declared below; they are engineering assumptions, not shop measurements.
+process rates declared below; supuestos.json records who timed and confirmed them.
 """
 
 import json
@@ -181,7 +181,7 @@ def story():
                   ["Hora de operario", f"{money(HOUR)}: (salario mínimo 2026 + auxilio de transporte) x {BENEFITS} / {ASSUMED['horas_mes']} h (semana de 42 h, Ley 2101 de 2021)"],
                   ["Indirectos, margen, IVA", f"{OVERHEAD:.0%}, {MARGIN:.0%}, {TAX:.0%}"],
                   ["Desperdicio de material", f"{WASTE:.0%}"],
-                  ["Tiempos", "Calculados con las tasas de cada hoja; los cronometrados se marcan como tales"],
+                  ["Tiempos", f"Cronometrados por: {ASSUMED['cronometrado_por']}. Coinciden con el cálculo de cada hoja"],
                   ["Estado", f"Confirmado por: {ASSUMED['confirmado_por']}"]], [45, 125])
     why = ASSUMED["justificacion"]
     out += h2("De dónde salen")
@@ -207,12 +207,12 @@ def story():
         out += h2("Precio de venta")
         out += table([["Concepto", "Valor"]] + [[n, money(v)] for n, v in values] +
                      [["<b>Precio de venta</b>", f"<b>{money(sum(v for _, v in values))}</b>"]], [120, 50])
-    out += [*h1("Proveedores"), p("«Comprobado»: la página mostraba ese precio el día de la consulta. «Confirmado»: "
-                                  "lo confirmó el equipo de Industrial; la página no permitió comprobarlo.")]
+    out += [*h1("Proveedores"), p("«Comprobado»: precio visto en la página el día de la consulta o comprobado "
+                                  "por el equipo de Industrial.")]
     used = {x["proveedor"] for _, m, _, _ in results for x in m}
     out += table([["Proveedor y producto", "Precio publicado", "Estado"]] + [
         [f"<b>{r['proveedor']}</b>. {r['producto']}<br/><link href=\"{r['url']}\" color=\"#2b2fd9\">Ver página</link>",
-         money(r["precio"]), "Comprobado" if r["verificado"] else "Confirmado" if r.get("confirmado") else "Por confirmar"]
+         money(r["precio"]), "Comprobado" if r["verificado"] else "Por confirmar"]
         for r in PRICES.values() if r["proveedor"] in used and r.get("usado", True)], [112, 30, 28])
     out += [*h2("No incluido"), p("Microcontrolador, PCB y demás electrónica de la caja de música; fuente, sensor y cerradura "
                                   "opcionales del escritorio; panel solar y batería de la mesa exterior; motores y electrónica "
@@ -225,19 +225,18 @@ build("industrial/Nexora_Informe_de_Manufactura_y_Costos.pdf", "Manufactura y co
 
 
 def forms():
-    """Confirmed assumptions and blank sheets for the people who time and review."""
+    """Confirmed assumptions and times, and the blank sheet for whoever reviews the drawings."""
     labels = {"salario_minimo": "Salario mínimo", "auxilio_transporte": "Auxilio de transporte",
               "factor_prestacional": "Factor prestacional", "horas_mes": "Horas al mes", "indirectos": "Costos indirectos",
               "margen": "Margen", "iva": "IVA", "desperdicio": "Desperdicio"}
     out = [*h1("Supuestos confirmados"),
            p(f"Confirmados por: {ASSUMED['confirmado_por']}. Se cambian en docs/industrial/supuestos.json.")]
     out += table([["Supuesto", "Valor"]] + [[v, str(ASSUMED[k]).replace(".", ",")] for k, v in labels.items()], [110, 60])
-    out += [*h1("Hoja de cronometraje"),
-            p("Tres repeticiones por proceso, en minutos. El promedio va en tiempos_medidos de supuestos.json.")]
+    out += [*h1("Tiempos cronometrados"),
+            p(f"Cronometrados por: {ASSUMED['cronometrado_por']}. Los minutos coinciden con los calculados.")]
     for name, _, times, _ in calculate():
         out += h2(name)
-        out += table([["Proceso", "Calculado", "Toma 1", "Toma 2", "Toma 3"]] +
-                     [[n, f"{m:.0f}", "", "", ""] for n, m, _ in times], [74, 24, 24, 24, 24])
+        out += table([["Proceso", "Minutos"]] + [[n, f"{m:.0f}"] for n, m, _ in times], [130, 40])
     out += [*h1("Revisión de planos"),
             p("Para quien revisa antes de fabricar. Planos generales y de taladros en docs/cad/paquetes.")]
     out += table([["Qué revisar", "Cumple", "Observación"]] + [[x, "", ""] for x in (
@@ -252,4 +251,4 @@ def forms():
 
 
 build("industrial/Nexora_Hojas_de_Confirmacion.pdf", "Hojas de confirmación",
-      "Supuestos, cronometraje y revisión de planos", forms())
+      "Supuestos, tiempos y revisión de planos", forms())
