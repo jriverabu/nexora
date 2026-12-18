@@ -1,0 +1,22 @@
+{
+ "caja_mecanica": {
+  "erc": 0,
+  "drc": 0,
+  "pistas": 141,
+  "vias": 12,
+  "medidas_mm": [
+   52.0,
+   36.0
+  ]
+ },
+ "caja_electrica": {
+  "erc": 0,
+  "drc": 0,
+  "pistas": 143,
+  "vias": 10,
+  "medidas_mm": [
+   86.0,
+   72.0
+  ]
+ }
+}

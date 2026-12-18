@@ -148,7 +148,7 @@ def sec8_10():
     s += [P("Después de la versión inicial de este informe se rediseñó la interfaz sin cambiar su comportamiento: identidad gráfica propia (símbolo, color y la familia Archivo), manual de marca, manual de usuario, guía de la aplicación y dos videos. "
             "También se preparó la configuración para publicar el sistema en planes gratuitos (carpeta <i>deploy</i>); la publicación queda pendiente de crear las cuentas."),
           P("Los entregables de la gerencia se reunieron así: el informe de manufactura y costos (<i>docs/industrial</i>), con cantidades tomadas de los modelos 3D, tiempos calculados con tasas de proceso declaradas y proveedores consultados el 18 de diciembre; un paquete CAD/CAM por familia con modelo STEP, planos con rótulo y símbolo de proyección, vista 3D y lista de piezas (<i>docs/cad</i>); y los esquemáticos redibujados de las cajas musicales con su lista de redes (<i>docs/electronica</i>)."),
-          P("El equipo de Industrial confirmó los supuestos y los precios y cronometró los procesos el 16 de diciembre. Quedan pendientes: comparar los esquemáticos con los archivos originales de KiCad, que no están disponibles, y con ellos las placas y los Gerber; y que alguien revise y firme los planos antes de fabricar.")]
+          P("El equipo de Industrial confirmó los supuestos y los precios y cronometró los procesos el 16 de diciembre. Quedan pendientes: comparar los esquemáticos y placas de KiCad reconstruidos (<i>docs/electronica/kicad</i>) con los archivos originales, que no están disponibles; medir los módulos antes de fabricar las placas; y que alguien revise y firme los planos.")]
     return s
 
 

@@ -1,4 +1,4 @@
-"""Schematics, netlists and connection check of the two music box versions. Run from the repository root.
+"""Electronics document: schematics, netlists, connection check and boards of the two music box versions. Run from the repository root.
 
     python docs/electronica/documento_electronica.py
 
@@ -6,10 +6,12 @@ The circuits below are the single source: the drawing, the CSV netlists and the 
 """
 
 import csv
+import json
 import sys
 from pathlib import Path
 
 from reportlab.lib.units import mm
+from reportlab.platypus import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -79,8 +81,7 @@ story = [
     *h1("Sobre este documento"),
     p("Esquemáticos redibujados a partir de la descripción del diseño de Andrés Gustavo Pinilla Martínez en el documento "
       "de entrega final. No son sus archivos de KiCad: la asignación de pines, los valores de resistencias y "
-      "condensadores y los diodos de protección son una propuesta que debe compararse con los originales. No incluye "
-      "placas ni Gerber."),
+      "condensadores, los diodos de protección y las placas son una propuesta que debe compararse con los originales."),
     p("Las líneas con el mismo nombre de red están conectadas entre sí. Un programa revisa que no haya referencias ni "
       "pines repetidos ni redes que lleguen a un solo pin; no sustituye una verificación eléctrica ni de reglas de diseño."),
     *section("Caja mecánica", "Un motor N20 con encoder hace girar un cilindro con pines sobre un peine de 18 notas. "
@@ -94,6 +95,21 @@ story = [
               "Los pulsadores usan la resistencia interna del Pico.",
               "Comprobar el consumo del amplificador a volumen máximo frente a la capacidad de la batería."]),
 ]
+
+summary = json.loads((HERE / "kicad/resumen.json").read_text(encoding="utf-8"))
+story += [*h1("Placas"),
+          p("Proyectos de KiCad 10 en docs/electronica/kicad, con Gerber, archivo de taladrado y STEP. Dos capas, plano de "
+            "tierra en la cara inferior y cuatro agujeros M2,5. Pistas trazadas por el programa generar_kicad.py.")]
+for key, title in (("caja_mecanica", "Caja mecánica"), ("caja_electrica", "Caja eléctrica")):
+    data = summary[key]
+    width, height = data["medidas_mm"]
+    story += [*h2(f"{title}: {width:.0f} x {height:.0f} mm"),
+              Image(str(HERE / f"kicad/{key}/{key}.png"), width=120 * mm, height=68 * mm, kind="proportional"),
+              p(f"Errores de ERC: {data['erc']}. Errores de DRC: {data['drc']}.")]
+story += [*h2("Antes de fabricar"),
+          p("Los módulos (elevador de 3,3 V, TP4056, OLED, amplificador) quedaron como tiras de pines de 2,54 mm. Hay que "
+            "medir los módulos que se compren y comprobar el orden y la separación de sus pines; los TP4056 comunes no "
+            "traen sus cuatro terminales en una sola fila y se cablean a esa tira.")]
 
 build("electronica/Nexora_Electronica_Cajas_Musicales.pdf", "Electrónica", "Cajas musicales: versión mecánica y eléctrica",
       story)
