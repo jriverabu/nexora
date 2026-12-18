@@ -1,0 +1,93 @@
+# Render blueprint (free plan): API with both workers, and the model generator. Guide: deploy/README.md
+services:
+  - type: web
+    name: nexora-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./marketplace-backend/Dockerfile
+    dockerContext: ./marketplace-backend
+    dockerCommand: "sh -c 'alembic upgrade head && python -m scripts.seed && { (while true; do python -m app.workers.quotation_worker; sleep 5; done) & (while true; do python -m app.workers.email_worker; sleep 5; done) & exec uvicorn --factory app.main:create_app --host 0.0.0.0 --port $PORT --no-access-log; }'"
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: APP_ENV
+        value: "production"
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: CAD_WORKER_API_KEY
+        generateValue: true
+      - key: TRUSTED_PROXY_SECRET
+        generateValue: true
+      - key: APP_BASE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: "brevo"
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: CATALOG_ENABLED
+        value: "true"
+      - key: CATALOG_REQUIRED_TEMPLATES
+        value: "music-box,exterior-study,interior-study,drone-frame"
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_REGION
+        sync: false
+      - key: S3_ADDRESSING_STYLE
+        value: "path"
+      - key: TEMP_PDF_STORE
+        value: "s3"
+      - key: TEMP_PDF_S3_PREFIX
+        value: "tmp/"
+      - key: CAD_WORKER_ENABLED
+        value: "false"
+      - key: INTERNAL_API_ENABLED
+        value: "false"
+      - key: CAD_ONDEMAND_ENABLED
+        value: "true"
+      - key: CAD_ONDEMAND_TIMEOUT_SECONDS
+        value: "600"
+      - key: CAD_ONDEMAND_URL
+        sync: false
+      - key: CAD_ONDEMAND_API_KEY
+        fromService: { type: web, name: nexora-models, envVarKey: ONDEMAND_API_KEY }
+
+  - type: web
+    name: nexora-models
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/ondemand.Dockerfile
+    dockerContext: ./marketplace-cad-worker/tools
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: ONDEMAND_PORT
+        value: "10000"
+      - key: ONDEMAND_API_KEY
+        generateValue: true
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_REGION
+        sync: false

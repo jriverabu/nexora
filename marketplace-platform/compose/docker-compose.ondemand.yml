@@ -13,6 +13,14 @@ services:
     entrypoint: ["catalog-ondemand-service"]
     environment:
       ONDEMAND_API_KEY: ${ONDEMAND_API_KEY:?set ONDEMAND_API_KEY in compose/.env}
+      # It stores what it builds in the catalog, so it needs a key that can write (the same one as the builder).
+      S3_ENDPOINT: http://minio:${MINIO_API_PORT:-9000}
+      S3_BUCKET: ${S3_BUCKET:-catalog-local}
+      S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minio-local-admin}
+      S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-minio-local-admin-secret}
+      S3_REGION: ${S3_REGION:-us-east-1}
+    depends_on:
+      minio-init: { condition: service_completed_successfully }
   backend:
     environment: *ondemand
   quotation-worker:

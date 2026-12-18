@@ -32,7 +32,7 @@ const CATEGORY_ORDER = ["MUEBLE_INTERIOR", "MUEBLE_EXTERIOR", "CAJA_MUSICAL", "C
  * new image is uploaded (for example MUEBLE_INTERIOR and MUEBLE_EXTERIOR once their files exist).
  */
 const CATEGORY_IMAGES: Record<string, string> = {
-  CAJA_MUSICAL: "/categorias/caja-musical.jpeg",
+  CAJA_MUSICAL: "/categorias/caja-musical.png",
   CHASIS_DRON: "/categorias/chasis-dron.png",
   MUEBLE_EXTERIOR: "/categorias/mueble-exterior.png",
   MUEBLE_INTERIOR: "/categorias/mueble-interior.png",

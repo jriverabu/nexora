@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { LogoSymbol } from "@/components/ui/Logo";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
+import "@fontsource-variable/archivo/standard.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,8 +38,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <footer className="site-footer">
             <div className="container footer-inner">
-              <LogoSymbol className="footer-mark" size={20} />
-              <span>Nexora · Productos a tu medida, fabricados con calidad.</span>
+              <LogoSymbol className="footer-mark" size={28} />
+              <span>Nexora. Productos a tu medida, fabricados con calidad.</span>
               <span className="footer-status">Espacio de trabajo seguro</span>
             </div>
           </footer>

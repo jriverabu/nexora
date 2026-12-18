@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Nexora">
-  <title>Nexora</title>
-  <rect width="32" height="32" rx="7.5" fill="currentColor"/>
-  <path d="M10 23V9l12 14V9" fill="none" stroke="var(--color-bg, #e9e9e6)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="16" cy="16" r="3.5" fill="currentColor"/>
-  <circle cx="16" cy="16" r="1.6" fill="var(--color-bg, #e9e9e6)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 50" role="img"><title>Nexora</title><g transform="translate(0 0) scale(1.0)"><path fill="#2B2FD9" d="M4 44V4H16L28.8 24H26V27.5H22V24H19.2L16 19V44Z"/><path fill="#FFC400" transform="translate(0 1.6)" d="M19.2 24H22V27.5H26V24H28.8L32 29V4H44V44H32Z"/></g></svg>

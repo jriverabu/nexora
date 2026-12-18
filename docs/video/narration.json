@@ -1,0 +1,26 @@
+{
+  "demo": [
+    { "id": "d1", "text": "Esto es Nexora. Productos a tu medida: mueves el largo y el ancho, y el plano se redibuja contigo." },
+    { "id": "d2", "text": "Hay cuatro líneas de producto: cajas musicales, muebles de interior, muebles de exterior y chasis de dron." },
+    { "id": "d3", "text": "Cada una se ve en tres dimensiones. Puedes girar el modelo y separar sus piezas para entender cómo se arma." },
+    { "id": "d4", "text": "Eliges las medidas y las opciones, indicas el destino y pides la cotización." },
+    { "id": "d5", "text": "Nexora calcula el precio y el plazo, genera el plano técnico y te lo envía por correo." },
+    { "id": "d6", "text": "Nexora. La medida es la marca." }
+  ],
+  "completo": [
+    { "id": "f01", "text": "Bienvenido a Nexora, una plataforma para cotizar productos fabricados a la medida. En este recorrido verás todo el proceso: desde crear una cuenta hasta administrar precios y materiales. En la portada, el plano de la mesa responde a los controles de largo, ancho y despiece." },
+    { "id": "f02", "text": "Para pedir una cotización necesitas una cuenta. Te registras con tu nombre, tu correo y una contraseña de al menos doce caracteres. Si vas a publicar tus propios productos, marcas la opción de vendedor. Después inicias sesión." },
+    { "id": "f03", "text": "El catálogo reúne cuatro categorías. Puedes buscar por nombre o entrar a cada categoría para ver sus productos." },
+    { "id": "f04", "text": "En la ficha de cada producto está el visor tridimensional. Arrastra para girar, usa la rueda para acercarte y cambia entre las vistas isométrica, frontal, superior y lateral. El control de despiece separa las piezas, y puedes ocultar cualquiera desde la lista." },
+    { "id": "f05", "text": "Con el botón Personalizar cambias las medidas y las opciones. En el escritorio defines el ancho, el fondo, el espacio del pasillo, el tipo de mueble, el cajón, el acabado y los accesorios. El modelo se genera con esos valores." },
+    { "id": "f06", "text": "La caja musical tiene además un diseñador de melodía. Escribes las notas y Nexora calcula la posición de cada pin en el cilindro. La tabla de pines se descarga en formato C S V para fabricarla." },
+    { "id": "f07", "text": "En el chasis de dron eliges la configuración de brazos, incluido el hexacóptero, el tamaño de la hélice, si los brazos se pliegan y si lleva bahía de carga." },
+    { "id": "f08", "text": "Cuando el producto está listo, escribes el destino: país, ciudad, código postal y dirección. Luego pides la cotización. Nexora muestra el avance mientras calcula." },
+    { "id": "f09", "text": "La cotización reúne el modelo, la configuración, el precio desglosado, la fecha estimada de entrega y la vigencia. Desde aquí descargas el plano técnico en P D F. Si estás de acuerdo, confirmas el pedido." },
+    { "id": "f10", "text": "Cada cotización llega también por correo, con sus documentos adjuntos y un enlace para confirmarla. En esta demostración los correos se ven en un buzón de pruebas." },
+    { "id": "f11", "text": "Quien tiene cuenta de vendedor publica productos desde la sección Mis productos." },
+    { "id": "f12", "text": "El administrador tiene un resumen de lo pendiente. Gestiona materiales e inventario, y define las tarifas y los parámetros con los que se calculan los precios." },
+    { "id": "f13", "text": "También administra los productos y sus parámetros, revisa cotizaciones y supervisa los trabajos en segundo plano, con su registro de auditoría." },
+    { "id": "f14", "text": "Por último, toda la interfaz funciona en tema claro y oscuro. Eso es Nexora: eliges, personalizas y cotizas. La medida es la marca." }
+  ]
+}

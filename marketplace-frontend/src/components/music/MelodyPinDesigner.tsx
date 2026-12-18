@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import {
@@ -9,7 +10,11 @@ import {
   designCylinder,
   pinsToCsv,
 } from "@/lib/music/melody";
-import { CylinderView } from "./CylinderView";
+
+// Loaded on demand: Three.js must stay out of the initial JavaScript of the product page.
+const CylinderView = dynamic(() => import("./CylinderView").then((module) => module.CylinderView), {
+  ssr: false,
+});
 
 const EXAMPLE_NAMES = Object.keys(EXAMPLE_MELODIES);
 

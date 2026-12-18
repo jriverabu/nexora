@@ -7,10 +7,10 @@ vi.mock("./CylinderView", () => ({ CylinderView: () => <div data-testid="cylinde
 import { MelodyPinDesigner } from "./MelodyPinDesigner";
 
 describe("MelodyPinDesigner", () => {
-  it("shows the pins of the default melody and the CSV button", () => {
+  it("shows the pins of the default melody and the CSV button", async () => {
     render(<MelodyPinDesigner />);
     expect(screen.getByText(/pines/, { selector: "strong" })).toBeInTheDocument();
-    expect(screen.getByTestId("cylinder")).toBeInTheDocument();
+    expect(await screen.findByTestId("cylinder")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Descargar tabla de pines/ })).toBeInTheDocument();
   });
 

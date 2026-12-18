@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
+import { ParametricBench } from "@/components/brand/ParametricBench";
 import { CategoryGrid } from "@/components/catalog/CategoryGrid";
-import { Icon } from "@/components/ui/Icon";
 import { useAuth } from "@/lib/auth/AuthProvider";
 
 /** Public home: presents Nexora and the categories. With a session it adds quick links. */
@@ -12,9 +12,6 @@ export default function HomePage() {
     <div className="stack dashboard-page">
       <section className="dashboard-hero" aria-labelledby="dashboard-title">
         <div className="dashboard-intro">
-          <p className="eyebrow">
-            <Icon name="grid" size={16} /> Nexora
-          </p>
           <h1 id="dashboard-title">
             {signedIn && user ? `Bienvenido, ${user.name}` : "Productos a tu medida"}
           </h1>
@@ -47,26 +44,24 @@ export default function HomePage() {
             ) : null}
           </div>
         </div>
+        <ParametricBench />
         <ol className="process-list" aria-label="Proceso de cotización">
           <li>
-            <span className="process-number">01</span>
+            <span className="process-number">1</span>
             <span>Elegir</span>
           </li>
           <li>
-            <span className="process-number">02</span>
+            <span className="process-number">2</span>
             <span>Personalizar</span>
           </li>
           <li>
-            <span className="process-number">03</span>
+            <span className="process-number">3</span>
             <span>Pedir cotización</span>
           </li>
         </ol>
       </section>
       <div className="section-heading" id="categorias">
-        <div>
-          <p className="eyebrow">Catálogo</p>
-          <h2>Categorías de productos</h2>
-        </div>
+        <h2>Categorías de productos</h2>
         <span className="section-rule" aria-hidden="true" />
       </div>
       <CategoryGrid />

@@ -8,7 +8,7 @@ Plataforma de cotización de productos paramétricos (mobiliario de estudio, mes
 | `marketplace-frontend` | Web (Next.js) |
 | `marketplace-cad-worker` | Generador de modelos 3D y planos |
 | `marketplace-platform` | Docker Compose y documentación técnica |
-| `docs` | Informe final |
+| `docs` | Manual de usuario, guía de la aplicación, manual de marca, videos e informe final |
 
 ## Instalación desde cero
 
