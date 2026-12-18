@@ -14,6 +14,8 @@ const DEFAULT_DEV_BACKEND = "http://localhost:8000";
 /** Upper bound to receive the start of the upstream response (status and headers), in
  * milliseconds. It does not cut the body once it has started. */
 export const UPSTREAM_TIMEOUT_MS = 30_000;
+/** Generating the 3D view of a new size takes much longer than any other request on a small server. */
+export const MODEL_TIMEOUT_MS = 280_000;
 
 /** Request headers copied to the backend. Everything else, including client-sent
  * X-Forwarded-*, X-Real-IP and X-Proxy-Secret, is dropped. */
@@ -195,7 +197,7 @@ export async function proxyToBackend(request: Request): Promise<Response> {
   const timer = setTimeout(() => {
     timedOut = true;
     controller.abort();
-  }, UPSTREAM_TIMEOUT_MS);
+  }, /\/model(\?|$)/.test(request.url) ? MODEL_TIMEOUT_MS : UPSTREAM_TIMEOUT_MS);
   const init: RequestInit & { duplex?: "half" } = {
     method: request.method,
     headers: buildUpstreamHeaders(request.headers),

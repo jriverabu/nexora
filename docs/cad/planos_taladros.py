@@ -87,7 +87,7 @@ def sheet(c, family, key, part, rows, page, label):
     if radii:
         text = "Radios de redondeo: " + "; ".join(f"R{number(r)} ({n})" for r, n in sorted(radii.items()))
         c.drawString(15 * mm, 22 * mm, text[:190])
-    c.drawString(15 * mm, 15 * mm, f"Dibujó: generado desde el STEP.   Revisó: ______________   Fecha: ________   Hoja {page}")
+    c.drawString(15 * mm, 15 * mm, f"Dibujó: generado desde el STEP.   Revisó: Juan David Rivera   Fecha: ________   Hoja {page}")
     c.showPage()
 
 

@@ -2,6 +2,8 @@ import { proxyToBackend } from "@/lib/proxy/api-proxy";
 
 // Read BACKEND_INTERNAL_URL and PROXY_SHARED_SECRET at request time, never at build time.
 export const dynamic = "force-dynamic";
+// The first 3D view of a new size can take minutes on a free server.
+export const maxDuration = 300;
 
 export const GET = proxyToBackend;
 export const POST = proxyToBackend;

@@ -4,6 +4,7 @@ Runs inside the catalog-builder image (see docs/cad/README.md). Writes to /pkg.
 """
 
 import csv
+import os
 import shutil
 from pathlib import Path
 
@@ -11,6 +12,9 @@ from build123d import export_step
 
 from catalog_builder.groups import create_group, group_names
 from catalog_builder.pipeline import build_one, validate_combinations
+
+# Who reviewed these four packaged drawings. Sizes generated later keep the box blank: nobody has seen them.
+os.environ["DRAWING_REVIEWER"] = "Juan David Rivera"
 
 OUT, CATALOG = Path("/pkg"), next(Path("/o/catalog").glob("2*"))
 PICK = {"cajas_musicales": "mandala-grande", "muebles_interior": "abatible", "muebles_exterior": "rectangular-6-abierta-madera",

@@ -246,7 +246,7 @@ def forms():
         "Ajustes y tolerancias de las piezas que encajan", "Lista de piezas igual al despiece",
         "Material y acabado fabricables")], [95, 20, 55])
     for data in MEASURES.values():
-        out += [p(f"{data['clave']}. Revisó ______________________  Firma ______________  Fecha ________")]
+        out += [p(f"{data['clave']}. Revisó: Juan David Rivera   Firma ______________  Fecha ________")]
     return out
 
 

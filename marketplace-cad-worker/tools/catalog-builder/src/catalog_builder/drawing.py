@@ -18,6 +18,7 @@ estimated: a dimension is the axis-aligned envelope of the geometry, and the not
 from __future__ import annotations
 
 import math
+import os
 import re
 import zlib
 from collections.abc import Mapping, Sequence
@@ -393,7 +394,7 @@ def _title_block(c: Canvas, info: SheetInfo, scale: str, sheet: int, sheets: int
         ("Proyección", "Primer diedro (ISO 5456-2)"),
         ("Material", material),
         ("Tolerancia general", tolerance),
-        ("Dibujó / Revisó", "Generado por Nexora / ________"),
+        ("Dibujó / Revisó", f"Generado por Nexora / {os.environ.get('DRAWING_REVIEWER') or '________'}"),
         ("Versión / fecha", f"{info.version or '-'} / {info.date or '-'}"),
         ("Hoja", f"{sheet} de {sheets}"),
     ]

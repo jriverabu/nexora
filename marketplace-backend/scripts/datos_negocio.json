@@ -1,0 +1,404 @@
+{
+ "fuente": "docs/industrial: informe de manufactura y costos (python docs/industrial/exportar_app.py)",
+ "moneda": "COP",
+ "tarifa_dia": 133626.37,
+ "indirectos_pct": 15.0,
+ "margen_pct": 34.5,
+ "iva_pct": 19.0,
+ "materiales": [
+  {
+   "code": "MDF_3",
+   "name": "MDF 3 mm",
+   "unit": "m2",
+   "unit_price": 6920.4927,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/884234/mdf-3mm-183x244-metros/884234/",
+   "description": "MDF 3 mm, 1,83 x 2,44 m"
+  },
+  {
+   "code": "MUSIC_MECHANISM",
+   "name": "Mecanismo musical de 18 notas",
+   "unit": "unit",
+   "unit_price": 84812.0,
+   "supplier_name": "Mercado Libre",
+   "supplier_url": "https://listado.mercadolibre.com.co/mecanismo-para-caja-musical",
+   "description": "Mecanismo de 18 notas: precio de lista visto en el buscador (con descuento $79.764; otra publicación $106.000)"
+  },
+  {
+   "code": "N20_MOTOR",
+   "name": "Motorreductor N20 con encoder",
+   "unit": "unit",
+   "unit_price": 23232.0,
+   "supplier_name": "Didácticas Electrónicas",
+   "supplier_url": "https://www.didacticaselectronicas.com/shop/n20-298-1-50-enc-6v-micro-motorreductor-n20-con-enconder-6v-50rpm-38489",
+   "description": "Motorreductor N20 con encoder 6 V 50 RPM"
+  },
+  {
+   "code": "VARNISH",
+   "name": "Barniz",
+   "unit": "l",
+   "unit_price": 21109.6433,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/21817/barniz-transparente-1-galon-sintetico/21817/",
+   "description": "Barniz Pintuco SD1 interior, 1 galón"
+  },
+  {
+   "code": "WOOD_BOARD",
+   "name": "Tablero MDF 15 mm",
+   "unit": "m2",
+   "unit_price": 16795.4316,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/876617/mdf-standard-15mm-244x122-metros/876617/",
+   "description": "MDF Standard 15 mm, 2,44 x 1,22 m (figuraba sin existencias)"
+  },
+  {
+   "code": "WHITE_LAMINATE",
+   "name": "Fórmica",
+   "unit": "m2",
+   "unit_price": 15261.001,
+   "supplier_name": "Carpincentro",
+   "supplier_url": "https://www.carpincentro.com/formica-lamitech-f6-generica-blanco-2112-brillante-standar-122x244-d5ys2.html",
+   "description": "Fórmica Lamitech blanca 122 x 244 cm (confirmar IVA)"
+  },
+  {
+   "code": "STEEL_TUBE",
+   "name": "Tubo de acero",
+   "unit": "m",
+   "unit_price": 10833.3333,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/270003/tubo-cuadrado-40-x-40-x-15mm-c16-x-6m/270003/",
+   "description": "Tubo cuadrado 40 x 40 x 1,5 mm, 6 m"
+  },
+  {
+   "code": "HINGE_INDUSTRIAL",
+   "name": "Bisagra",
+   "unit": "unit",
+   "unit_price": 10900.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/k/bisagra-acero-inoxidable",
+   "description": "Bisagra de acero inoxidable 3 x 1-1/2 pulg. Fixser"
+  },
+  {
+   "code": "GAS_DAMPER",
+   "name": "Pistón a gas",
+   "unit": "unit",
+   "unit_price": 4500.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://homecenter.com.co/homecenter-co/product/875914/piston-neumatico-100n/875914",
+   "description": "Pistón neumático 100 N Fixser"
+  },
+  {
+   "code": "DRAWER_RUNNER",
+   "name": "Corredera de cajón",
+   "unit": "unit",
+   "unit_price": 15900.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/875919/corredera-extension-total45mmx450mm-fixser/875922/",
+   "description": "Corredera extensión total 450 mm Fixser (confirmar si es par)"
+  },
+  {
+   "code": "DRAWER_HANDLE",
+   "name": "Tirador",
+   "unit": "unit",
+   "unit_price": 1116.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/168038/manija-acero-inoxidable-96mm-propack-25-und/268446/",
+   "description": "Manija de acero 96 mm, 25 unidades"
+  },
+  {
+   "code": "LED_STRIP",
+   "name": "Tira LED",
+   "unit": "m",
+   "unit_price": 12980.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/902920/tira-led-cob-12v-5m-luz-calida-dairu/902920/",
+   "description": "Tira LED COB 12 V, 5 m, Dairu"
+  },
+  {
+   "code": "USB_C_MODULE",
+   "name": "Puerto de carga USB-C",
+   "unit": "unit",
+   "unit_price": 9900.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/516433/tomacorriente-doble-p-t-con-2-puertos-usb-tipo-c/516433/",
+   "description": "Tomacorriente doble empotrable Halux con 2 puertos USB-C 5 V 3 A"
+  },
+  {
+   "code": "WOOD_SCREWS",
+   "name": "Tornillo para madera",
+   "unit": "unit",
+   "unit_price": 64.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/99507/tornillo-madera-avellanado-irizado-8x1-1-4-100-und-fixser/50756/",
+   "description": "Tornillo para madera 8 x 1-1/4, 100 unidades"
+  },
+  {
+   "code": "TREATED_TIMBER",
+   "name": "Pino inmunizado 2,5 x 8,5 cm",
+   "unit": "m",
+   "unit_price": 8633.3333,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/93239/pino-inmunizado-25x85cmx3m-inmunizar/93239/",
+   "description": "Pino inmunizado 2,5 x 8,5 cm x 3 m"
+  },
+  {
+   "code": "BOLT_M10",
+   "name": "Perno M10 con tuerca",
+   "unit": "unit",
+   "unit_price": 4950.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/592714/perno-hexagonal-g88-con-tuerca-m10x40-2-unidades-fixser/592714/",
+   "description": "Perno M10 x 40 con tuerca Fixser, 2 unidades"
+  },
+  {
+   "code": "ANCHOR",
+   "name": "Anclaje al piso",
+   "unit": "unit",
+   "unit_price": 2725.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/category/cat1310008/pernos-y-tacos-de-anclaje/",
+   "description": "Chazo expansivo 3/8 x 3 pulg., 4 unidades"
+  },
+  {
+   "code": "UMBRELLA_POLE",
+   "name": "Sombrilla completa",
+   "unit": "unit",
+   "unit_price": 319900.0,
+   "supplier_name": "Homecenter",
+   "supplier_url": "https://www.homecenter.com.co/homecenter-co/product/3112174/sombrilla-de-mercado-seasonal-trends-274-m-roja/3112174/",
+   "description": "Sombrilla completa de 2,74 m (mástil, varillas; no se venden por separado)"
+  },
+  {
+   "code": "DRONE_PRINT",
+   "name": "Chasis impreso en PETG-CF",
+   "unit": "unit",
+   "unit_price": 65300,
+   "supplier_name": "Cotización del equipo de drones",
+   "supplier_url": null,
+   "description": "Cotización del equipo de drones"
+  },
+  {
+   "code": "DRONE_HARDWARE",
+   "name": "Tornillería inoxidable del chasis",
+   "unit": "unit",
+   "unit_price": 20500,
+   "supplier_name": "Didácticas Electrónicas",
+   "supplier_url": "https://www.didacticaselectronicas.com/shop/kit-m3-230pc-kit-de-tornillos-y-tuercas-m3-de-acero-inoxidable-230-piezas-48147",
+   "description": "Kit M3 inoxidable, 230 piezas"
+  }
+ ],
+ "productos": {
+  "MUSIC_BOX_3D": [
+   {
+    "name": "Corte láser",
+    "type": "FABRICATION",
+    "days": 0.03,
+    "materials": [
+     [
+      "MDF_3",
+      "0.1915 * (0.27 * p.tamano_pequeno + 0.55 * p.tamano_mediano + p.tamano_grande)"
+     ]
+    ]
+   },
+   {
+    "name": "Grabado del diseño",
+    "type": "FABRICATION",
+    "days": 0.06,
+    "materials": []
+   },
+   {
+    "name": "Lijado y barniz",
+    "type": "FABRICATION",
+    "days": 0.02,
+    "materials": [
+     [
+      "VARNISH",
+      "0.0691 * (0.27 * p.tamano_pequeno + 0.55 * p.tamano_mediano + p.tamano_grande)"
+     ]
+    ]
+   },
+   {
+    "name": "Ensamble de la caja",
+    "type": "ASSEMBLY",
+    "days": 0.05,
+    "materials": []
+   },
+   {
+    "name": "Mecanismo, electrónica y afinación",
+    "type": "ASSEMBLY",
+    "days": 0.12,
+    "materials": [
+     [
+      "MUSIC_MECHANISM",
+      "1"
+     ],
+     [
+      "N20_MOTOR",
+      "1"
+     ]
+    ]
+   },
+   {
+    "name": "Empaque",
+    "type": "PACKAGING",
+    "days": 0.04,
+    "materials": []
+   }
+  ],
+  "INTERIOR_DESK_3D": [
+   {
+    "name": "Corte de tableros o madera",
+    "type": "FABRICATION",
+    "days": 0.06,
+    "materials": [
+     [
+      "WOOD_BOARD",
+      "3.7988 * (p.largo / 160)"
+     ]
+    ]
+   },
+   {
+    "name": "Lijado y acabado",
+    "type": "FABRICATION",
+    "days": 0.3,
+    "materials": [
+     [
+      "WHITE_LAMINATE",
+      "4.4123 * (p.largo / 160)"
+     ]
+    ]
+   },
+   {
+    "name": "Ensamble de la estructura",
+    "type": "ASSEMBLY",
+    "days": 0.08,
+    "materials": [
+     [
+      "STEEL_TUBE",
+      "0.9414"
+     ],
+     [
+      "WOOD_SCREWS",
+      "40"
+     ]
+    ]
+   },
+   {
+    "name": "Instalación de herrajes",
+    "type": "ASSEMBLY",
+    "days": 0.08,
+    "materials": [
+     [
+      "HINGE_INDUSTRIAL",
+      "2 * p.tipo_abatible"
+     ],
+     [
+      "GAS_DAMPER",
+      "2 * p.tipo_abatible"
+     ],
+     [
+      "DRAWER_RUNNER",
+      "p.cajon_con"
+     ],
+     [
+      "DRAWER_HANDLE",
+      "p.cajon_con"
+     ],
+     [
+      "LED_STRIP",
+      "p.accesorios_luzusb * (p.largo / 100 - 0.16)"
+     ],
+     [
+      "USB_C_MODULE",
+      "p.accesorios_luzusb"
+     ]
+    ]
+   },
+   {
+    "name": "Revisión y empaque",
+    "type": "PACKAGING",
+    "days": 0.06,
+    "materials": []
+   }
+  ],
+  "EXTERIOR_TABLE_3D": [
+   {
+    "name": "Corte de tableros o madera",
+    "type": "FABRICATION",
+    "days": 0.08,
+    "materials": [
+     [
+      "TREATED_TIMBER",
+      "70.5562 * ((4 * p.capacidad_4 + 6 * p.capacidad_6 + 8 * p.capacidad_8) / 6)"
+     ]
+    ]
+   },
+   {
+    "name": "Lijado y acabado",
+    "type": "FABRICATION",
+    "days": 0.5,
+    "materials": [
+     [
+      "VARNISH",
+      "1.7089 * ((4 * p.capacidad_4 + 6 * p.capacidad_6 + 8 * p.capacidad_8) / 6)"
+     ]
+    ]
+   },
+   {
+    "name": "Ensamble de la estructura",
+    "type": "ASSEMBLY",
+    "days": 0.1,
+    "materials": [
+     [
+      "BOLT_M10",
+      "20 * ((4 * p.capacidad_4 + 6 * p.capacidad_6 + 8 * p.capacidad_8) / 6)"
+     ]
+    ]
+   },
+   {
+    "name": "Instalación de herrajes",
+    "type": "ASSEMBLY",
+    "days": 0.2,
+    "materials": [
+     [
+      "ANCHOR",
+      "4"
+     ],
+     [
+      "UMBRELLA_POLE",
+      "1 - p.sombrilla_ninguna"
+     ]
+    ]
+   },
+   {
+    "name": "Revisión y empaque",
+    "type": "PACKAGING",
+    "days": 0.09,
+    "materials": []
+   }
+  ],
+  "DRONE_FRAME_FPV": [
+   {
+    "name": "Ensamble y revisión",
+    "type": "ASSEMBLY",
+    "days": 0.15,
+    "materials": [
+     [
+      "DRONE_PRINT",
+      "1 + 0.5 * p.configuracion_hexa"
+     ],
+     [
+      "DRONE_HARDWARE",
+      "1 + 0.5 * p.configuracion_hexa"
+     ]
+    ]
+   },
+   {
+    "name": "Empaque",
+    "type": "PACKAGING",
+    "days": 0.03,
+    "materials": []
+   }
+  ]
+ }
+}
