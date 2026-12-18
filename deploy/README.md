@@ -26,7 +26,7 @@ Supabase pausa un proyecto tras una semana sin uso. Comprueba las condiciones vi
    ```
 
    ```powershell
-   docker run --rm -v "${PWD}/marketplace-cad-worker/tools/catalog-builder/sources/drones:/sources/drones:ro" -e S3_ENDPOINT="<endpoint>" -e S3_BUCKET="catalog" -e S3_ACCESS_KEY_ID="<id>" -e S3_SECRET_ACCESS_KEY="<secreto>" -e S3_REGION="<region>" --entrypoint sh nexora-catalog -ec "catalog-builder build --group all --out /tmp/out --sources /sources && catalog-builder verify --out /tmp/out && catalog-builder upload --out /tmp/out"
+   docker run --rm -v "${PWD}/marketplace-cad-worker/tools/catalog-builder/sources/drones:/sources/drones:ro" -e S3_ENDPOINT="<endpoint>" -e S3_BUCKET="catalog" -e S3_ACCESS_KEY_ID="<id>" -e S3_SECRET_ACCESS_KEY="<secreto>" -e S3_REGION="<region>" -e CATALOG_GIT_SHA="$(git rev-parse --short=7 HEAD)" --entrypoint sh nexora-catalog -ec "catalog-builder build --group all --out /tmp/out --sources /sources && catalog-builder verify --out /tmp/out && catalog-builder upload --out /tmp/out"
    ```
 
 5. **Render:** New > Blueprint y elige este repositorio. Completa las variables que pide. `APP_BASE_URL` y
