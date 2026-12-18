@@ -13,7 +13,8 @@ const API_PREFIX = "/api/v1/";
 const DEFAULT_DEV_BACKEND = "http://localhost:8000";
 /** Upper bound to receive the start of the upstream response (status and headers), in
  * milliseconds. It does not cut the body once it has started. */
-export const UPSTREAM_TIMEOUT_MS = 30_000;
+// Long enough for a free-tier API to wake up (about a minute).
+export const UPSTREAM_TIMEOUT_MS = 100_000;
 /** Generating the 3D view of a new size takes much longer than any other request on a small server. */
 export const MODEL_TIMEOUT_MS = 280_000;
 
